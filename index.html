@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طلب التحاق بمنحة دراسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root{
+    --bg:#F4F3EE; --surface:#FFFFFF; --ink:#17272B; --muted:#5C6B70;
+    --primary:#0F6B5C; --primary-dark:#0A4D42; --primary-soft:#E4F0ED;
+    --gold:#C9A227; --line:#E3E1D9; --error:#B3372E; --error-soft:#FBEDEB;
+    --radius:14px; --shadow:0 6px 24px rgba(23,39,43,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} html{scroll-behavior:auto} }
+  body{
+    font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; min-height:100vh;
+  }
+  /* ===== الترويسة ===== */
+  header.hero{
+    background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+    color:#fff; padding:38px 20px 92px; text-align:center; position:relative;
+  }
+  header.hero .logo-wrap{margin:0 auto 14px;display:flex;justify-content:center}
+  header.hero .logo-wrap img{
+    height:120px;width:auto;display:block;
+    filter:drop-shadow(0 5px 14px rgba(0,0,0,.3));
+  }
+  header.hero .org{font-size:clamp(17px,2.6vw,21px);font-weight:700;letter-spacing:.3px}
+  header.hero .org-sub{font-size:14px;color:#D3E7E1;margin:2px 0 14px}
+  header.hero .deadline-note{
+    display:inline-block;background:rgba(0,0,0,.18);border-radius:999px;
+    padding:5px 18px;font-size:13px;margin-top:14px;color:#F3E9C8;
+  }
+  .closed-card .icon{
+    width:76px;height:76px;border-radius:50%;background:var(--error-soft);color:var(--error);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+  }
+  header.hero .notes{
+    max-width:660px;margin:14px auto 0;background:rgba(0,0,0,.16);
+    border-radius:14px;padding:14px 22px;text-align:right;
+  }
+  header.hero .notes-title{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:6px}
+  header.hero .notes p{color:#E4F0EC;font-size:13.5px;margin:0 0 5px;line-height:1.8}
+  header.hero .notes p.warn{color:#FFD9A8;font-weight:600}
+  header.hero .notes .hl{color:var(--gold);font-weight:700;font-size:15px}
+  header.hero .badge{
+    display:inline-block; border:1px solid rgba(255,255,255,.35); border-radius:999px;
+    padding:4px 16px; font-size:13px; letter-spacing:.5px; margin-bottom:14px; color:#EAF4F1;
+  }
+  header.hero h1{font-size:clamp(24px,4vw,34px); font-weight:700}
+  header.hero p{color:#D3E7E1; max-width:640px; margin:10px auto 0; font-size:15px}
+  header.hero .goldline{width:64px;height:3px;background:var(--gold);margin:18px auto 0;border-radius:2px}
+
+  .wrap{max-width:880px;margin:-56px auto 60px;padding:0 16px}
+
+  /* ===== شريط الخطوات ===== */
+  .stepper{
+    background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow);
+    display:flex; overflow:hidden; margin-bottom:22px;
+  }
+  .step{
+    flex:1; text-align:center; padding:14px 6px 12px; font-size:12.5px; color:var(--muted);
+    border-bottom:3px solid transparent; position:relative; user-select:none;
+  }
+  .step .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--muted);
+    font-weight:600;margin-bottom:4px;font-size:13px;
+  }
+  .step.active{color:var(--primary);font-weight:600;border-bottom-color:var(--primary)}
+  .step.active .num{background:var(--primary);color:#fff}
+  .step.done .num{background:var(--primary-soft);color:var(--primary)}
+  .step.done{color:var(--primary)}
+  .step span{display:block}
+
+  /* ===== البطاقات ===== */
+  .card{
+    background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:30px 28px; animation:fadeUp .35s ease;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .card h2{font-size:20px;font-weight:700;color:var(--primary-dark);margin-bottom:4px}
+  .card .sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .divider{height:1px;background:var(--line);margin:24px 0}
+
+  /* ===== بطاقات اختيار الدرجة ===== */
+  .degree-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:6px}
+  .degree{
+    border:2px solid var(--line); border-radius:var(--radius); padding:20px 12px;
+    text-align:center; cursor:pointer; transition:all .2s; background:#fff;
+  }
+  .degree:hover{border-color:var(--primary)}
+  .degree.selected{border-color:var(--primary);background:var(--primary-soft)}
+  .degree .icon{
+    width:46px;height:46px;margin:0 auto 10px;border-radius:12px;
+    background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--primary);
+  }
+  .degree.selected .icon{background:#fff}
+  .degree .t{font-weight:700;font-size:15.5px}
+  .degree .d{font-size:12px;color:var(--muted);margin-top:2px}
+
+  /* ===== الحقول ===== */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+  .field label .req{color:var(--error)}
+  .field label .opt{color:var(--muted);font-weight:400;font-size:12px}
+  .field input,.field select,.field textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;
+    font:inherit;font-size:14.5px;background:#fff;color:var(--ink);transition:border-color .15s;
+  }
+  .field textarea{min-height:110px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);
+  }
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--error);background:var(--error-soft)}
+  .field .err{display:none;color:var(--error);font-size:12.5px;margin-top:5px}
+  .field.invalid .err{display:block}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+
+  /* ===== صندوق التوجيه للوزارة ===== */
+  .ministry{background:#FBF3E0;border:1.5px solid #EAD9A8;border-radius:12px;padding:20px 22px;margin-top:4px}
+  .ministry .mt{font-weight:700;color:#8A6A12;font-size:15.5px;margin-bottom:8px}
+  .ministry p{font-size:14px;margin-bottom:12px}
+  .ministry a{display:inline-block;background:var(--primary);color:#fff;text-decoration:none;
+    border-radius:10px;padding:11px 22px;font-weight:700;font-size:14px}
+  .ministry a:hover{background:var(--primary-dark)}
+  .ministry .mn{color:var(--muted);font-size:13px;margin:12px 0 0}
+
+  /* ===== رفع الملفات ===== */
+  .doc{
+    border:1.5px dashed var(--line);border-radius:12px;padding:16px;margin-bottom:14px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;transition:border-color .15s;background:#FCFCFA;
+  }
+  .doc.ok{border-style:solid;border-color:var(--primary);background:var(--primary-soft)}
+  .doc.invalid{border-color:var(--error);background:var(--error-soft)}
+  .doc .info{flex:1;min-width:180px}
+  .doc .t{font-weight:600;font-size:14px}
+  .doc .s{font-size:12.5px;color:var(--muted)}
+  .doc button.pick{
+    border:1.5px solid var(--primary);background:#fff;color:var(--primary);
+    border-radius:9px;padding:8px 18px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  }
+  .doc button.pick:hover{background:var(--primary);color:#fff}
+  .doc .fname{font-size:12.5px;color:var(--primary-dark);width:100%;word-break:break-all}
+
+  /* ===== الإقرار والمراجعة ===== */
+  .decl{background:#FBF7EA;border:1px solid #EADFB8;border-radius:12px;padding:18px 20px;font-size:14px;margin-bottom:18px}
+  .agree{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;cursor:pointer}
+  .agree input{width:19px;height:19px;margin-top:4px;accent-color:var(--primary)}
+  .review{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:20px}
+  .review .rh{background:var(--bg);padding:10px 16px;font-weight:700;font-size:13.5px;color:var(--primary-dark)}
+  .review .rrow{display:flex;justify-content:space-between;gap:14px;padding:9px 16px;border-top:1px solid var(--line);font-size:13.5px}
+  .review .rrow .k{color:var(--muted);flex-shrink:0}
+  .review .rrow .v{font-weight:600;text-align:left;word-break:break-word}
+
+  /* ===== الأزرار ===== */
+  .actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+  .btn{
+    border:none;border-radius:11px;padding:13px 30px;font:inherit;font-size:15px;font-weight:700;
+    cursor:pointer;transition:all .15s;
+  }
+  .btn.primary{background:var(--primary);color:#fff}
+  .btn.primary:hover{background:var(--primary-dark)}
+  .btn.ghost{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
+  .btn.ghost:hover{color:var(--ink);border-color:var(--muted)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+
+  /* ===== شاشة النجاح ===== */
+  .success{text-align:center;padding:50px 24px}
+  .success .check{
+    width:76px;height:76px;border-radius:50%;background:var(--primary-soft);color:var(--primary);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+  }
+  .success h2{color:var(--primary-dark)}
+  .success .ref{
+    display:inline-block;background:var(--bg);border:1px dashed var(--primary);
+    border-radius:10px;padding:10px 26px;font-size:19px;font-weight:700;letter-spacing:1px;
+    color:var(--primary-dark);margin:16px 0;
+  }
+  .success p{color:var(--muted);font-size:14.5px}
+  .wa-btn{
+    display:inline-flex;align-items:center;gap:10px;margin-top:22px;
+    background:#25D366;color:#fff;text-decoration:none;font-weight:700;font-size:15px;
+    padding:13px 26px;border-radius:12px;transition:background .15s;
+    box-shadow:0 4px 14px rgba(37,211,102,.35);
+  }
+  .wa-btn:hover{background:#1EB558}
+  .wa-note{font-size:13px;color:var(--muted);margin-top:10px}
+
+  /* ===== التحميل ===== */
+  .overlay{
+    position:fixed;inset:0;background:rgba(23,39,43,.55);display:none;
+    align-items:center;justify-content:center;z-index:50;
+  }
+  .overlay.show{display:flex}
+  .overlay .box{background:#fff;border-radius:16px;padding:34px 44px;text-align:center;max-width:320px}
+  .spinner{
+    width:44px;height:44px;border:4px solid var(--primary-soft);border-top-color:var(--primary);
+    border-radius:50%;margin:0 auto 16px;animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .toast{
+    position:fixed;bottom:22px;right:50%;transform:translateX(50%);
+    background:var(--error);color:#fff;padding:12px 24px;border-radius:11px;font-size:14px;
+    display:none;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2);
+  }
+  .toast.show{display:block}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 16px 34px}
+
+  @media(max-width:640px){
+    .grid2{grid-template-columns:1fr}
+    .degree-grid{grid-template-columns:1fr}
+    .degree{display:flex;align-items:center;text-align:right;gap:14px;padding:14px}
+    .degree .icon{margin:0}
+    .card{padding:22px 18px}
+    .step span.lbl{display:none}
+    .actions{flex-direction:column-reverse}
+    .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="logo-wrap"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAAE+CAMAAACEHm3QAAADAFBMVEWilaSkl6qekaJqW5mKcp6dXmHk4tzfFyQ1HVubJBqanW5ULV/nXF4qXxWglc2Oa5FeYBdanVlfT1vdn50wDyEhJRqtkx6YWiwfmCZdJl2hl8ub0ZrNWiyNeZ+ei6bVmWCMd5DW16zfOUldGB9nLiiLZXTpyFhiYWZ2cJpMNJB8p4K80sPmyic7mkJsYsukmMT//39//392ZpCQgno4KJMAAP9zxXTOvMOoOkaLeMk+TkdzZXpCmzuJdnSDwn3lnS6ZMwD/f////wCeKXTWeoP/AAAxFU4A/wBkC5p6bYt2i3Z+y4U/f39pWjx9dn2q/6r/f3/CqrkAAAD8/fz7qwb6swcHAgEEeQQDpQbztivzBQjs6un///8pBQEzFwULmQ7vtktMJwXvqittSAnR2dAEhAWodwtTNQnTCA/u59YXFxP2wy6GamrNlxJ+fn6IhoZGGQLJyMi3uLZLSEkpKCnNmC2SZw3Q58/2wxJnOAToq0yKWAuuh2qxlW+plohVVlXVpi2OaE/znAbp9dxuZ2u0hhJmqWQ4JAqFq4XPFROpqKjWpRHu2c+vhk6Sg4uxhy42NzfUpk1yVk8zezOPd22RdlEshS10VQ3IiRAslS9xVjANahB2dnaYdQyYl5eQaDDLmE+PeZHzxUvSx7LxuLFQBARpSS+u17BrR01RNzCWhnC0po6oaQ30ppGoeCzNJyvKua/NFyWMfYVTN1Dxl4qneVFKmEtvVm6Rxo+1JihYRS5uV47U9dTOmGvxxLR2ZkzSV01SpVTpEhTstmiHSgjIiivVpmpRNm9wtXH/AP+IWU6yFhjYtC5MKE6XdS60lDDLNzNXRQ51ZY/RSUrPiG/veHTqh3NqSG+Thqymlq+UhZbZtBCteGzOZ2mLeIqNuIx///+riYt/f//XtkpYRm6VFRi2lVFLKC9lKAazCRKnmbStyayz47DJuJXS1bXztZZyWW/SZlbOqZLnq2l3ZTPxiYrRmInm2LaaiajUd2xsBQaNaIwXlSJ4Z3OWiKi0Jgaw6rlbAAABAHRSTlPfml335/f///7//v7//6cf//8R/Qb+//7/CuL//60u/lv//wj+Ev/urP7//////G8CAhSb/wH////0/7D/oP//BQIBB/8BCQEHfBn/BBFHAwKpAP////////7//wH////+//7+///+//////7+/wL+///+/v/+//////7//f39/v7+///9/v/////+///+lf7//v7//f7//v///v////7+/iv+/////v/+/v7+///+//7/lf7//v/8///+/P/+//7////+//7+/v8B/v///v7+///0//7///6wUjT//v/4/wL7Av/+//7+//9t//////8U//7+/v///0z//xr/FnH/+LcYkwAARzpJREFUeNrtvQd8E9e66Cu5UEzvJdRASN85O7v3d9q777ZXZI2SQdagGQnJtiwkF8mWZbBkJBS3uGwbG283DDG2MQZijIONKaGG3kIPCYFQQwkQQk7KfmutGUmj0UjWyIKbc89ZP3CTJes/37e+tr61RiT5DzZE/wn8FEdCQkLgh/63Al6UkPAZQzR+zv8Bx5w5c8aD4cP85v8GwL9atGjR5x7hjTr3xsiR019ixvSRrHHuOwCfsGhRwr9n4F+53/74GVFRP4qnvx/zs5/9LPrlX8Lx8svRYPzMM343deStKCTnRf9egT+DH+acP//kllgsEkX3Xt03BIxhw/btu3o1+sw+eoBvhzAj+ndTxSvPj0XQH/27A14EcafMeGPkz6J7o8+c6Tx8uHPYsOYDdntlV3HxtcbGxmJmdBV32Q+Ut3QehtcCSH3qGzOmgKd+/tnn/46AF8E3O+ec+CxQ2l/+ctjhYS0H7BcvzmxsLMvOpnDuUGaXNfblXEyJbRk2bMgvo6NPvCS+9QJ6macyoSMPjObgjB/Pik5cHTJhyNXuipxTfQ937dqlVOIUhfENCJ29t6+vL6eiG8i6szfm7Kwfn9CW+6cOjDR55ZORv4ve13m9teZIcWNZmVJJweHhkzKDA40rlU1NyrLiBqDg+/b1Th355PzKp8AcSWAUPMyZIb7UG/3ysGGxXdfKbBQOUGhGDq4PM+trXFmWk1IOTFv0iydEUTPmgJf9/KcJjGbcOfFLJ7o7O4cdyOnbqwRKjHEEySHmeQgpeGNj14Hm1s6r3S++JJ7hniY/LWD4ll6IEsf0Hh7SeqC4TNmEM3rsI0Zf+TIPuX/D/TgtaJupuLL8+oQhvdHiqEhGnpEBhm9n5S3xiX1DJgyr6NubjXOmqlTI8FiymXtzUlqGDOkWiVdGDlkUIV2eMfJ3vfsOz53U1QfNMf3G0UdKmtcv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" alt="شعار منظمة التحرير الفلسطينية"></div>
+  <div class="org">منظمة التحرير الفلسطينية</div>
+  <div class="org-sub">دائرة التربية والتعليم العالي</div>
+  <h1>طلب التحاق بمنحة دراسية</h1>
+  <div class="notes">
+    <div class="notes-title">ملاحظات هامة:</div>
+    <p>يرجى تعبئة جميع البيانات بدقة قبل انتهاء المواعيد.</p>
+    <p>هذا الطلب خاص <b class="hl">بطلبة الشتات</b> — طلبة غزة والضفة وكل من يحمل رقماً وطنياً فلسطينياً عليه التقديم من خلال موقع وزارة التربية والتعليم الفلسطينية.</p>
+    <p class="warn">لن يُقبل أي طلب مخالف لهذه التعليمات.</p>
+  </div>
+  <div class="goldline"></div>
+</header>
+
+<!-- ========== الصفحة الرئيسية: بوابتا الخدمة ========== -->
+<section id="landing" style="max-width:720px;margin:22px auto 40px;padding:0 16px">
+  <div style="text-align:center;font-weight:700;font-size:16px;color:#0A4D42;margin-bottom:14px">ماذا تريد أن تفعل؟</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="landingGrid">
+    <button onclick="startApply()" style="cursor:pointer;background:#fff;border:2px solid #0F6B5C;border-radius:16px;padding:26px 16px;text-align:center;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.06)">
+      <div style="font-size:34px">📝</div>
+      <div style="font-weight:800;font-size:16px;color:#0A4D42;margin-top:8px">تقديم طلب جديد</div>
+      <div style="font-size:12.5px;color:#5C6B70;margin-top:5px">التقدم لإحدى المنح المتاحة حالياً</div>
+    </button>
+    <a href="https://student-portal-plo.netlify.app" style="text-decoration:none;background:#fff;border:2px solid #C9A227;border-radius:16px;padding:26px 16px;text-align:center;display:block;box-shadow:0 4px 14px rgba(0,0,0,.06)">
+      <div style="font-size:34px">🔎</div>
+      <div style="font-weight:800;font-size:16px;color:#8A6A12;margin-top:8px">الاستعلام عن طلباتي</div>
+      <div style="font-size:12.5px;color:#5C6B70;margin-top:5px">الملف الشخصي: حالة الطلبات، سجل الحركات، وتعديل البيانات</div>
+    </a>
+  </div>
+</section>
+<style>@media(max-width:560px){#landingGrid{grid-template-columns:1fr !important}}</style>
+
+<div class="wrap" id="mainWrap" style="display:none">
+
+  <!-- شريط الخطوات -->
+  <div class="stepper" id="stepper"></div>
+
+  <!-- ========== الخطوة 1: بيانات المنحة ========== -->
+  <section class="card" data-step="0">
+    <h2>بيانات المنحة</h2>
+    <div class="sub">اختر الدرجة العلمية ثم المنحة والتخصص المطلوب.</div>
+
+    <div class="field" id="f_residency">
+      <label>هل تقيم حالياً داخل فلسطين (الضفة، غزة، القدس) أو تحمل رقماً وطنياً فلسطينياً؟ <span class="req">*</span></label>
+      <select id="residency" onchange="onResidencyChange()">
+        <option value="">— اختر الإجابة —</option>
+        <option>لا</option>
+        <option>نعم</option>
+      </select>
+      <div class="err">يرجى اختيار الإجابة.</div>
+    </div>
+
+    <div class="ministry" id="ministryBox" hidden>
+      <div class="mt">هذا التقديم مخصص لطلبة الشتات فقط</div>
+      <p>بما أنك تقيم داخل فلسطين أو تحمل رقماً وطنياً فلسطينياً، فإن جهة الاختصاص باستقبال طلبك هي وزارة التربية والتعليم العالي الفلسطينية. يرجى التقديم مباشرة عبر بوابة المنح الرسمية:</p>
+      <a href="https://www.mohe.pna.ps/scholarships" target="_blank" rel="noopener">الانتقال إلى بوابة منح الوزارة ←</a>
+      <p class="mn">مع تمنياتنا لك بالتوفيق.</p>
+    </div>
+
+    <div id="afterResidency" hidden>
+    <div class="field" id="f_degree">
+      <label>الدرجة العلمية المطلوبة <span class="req">*</span></label>
+      <div class="degree-grid" id="degreeGrid"></div>
+      <div class="err">يرجى اختيار الدرجة العلمية.</div>
+    </div>
+
+    <div class="grid2">
+      <div class="field" id="f_scholarship">
+        <label>اسم المنحة <span class="req">*</span></label>
+        <select id="scholarship" onchange="onScholarshipChange()"><option value="">— اختر المنحة —</option></select>
+        <div class="hint" id="schHint"></div>
+        <div class="err">يرجى اختيار منحة متاح التقديم عليها.</div>
+      </div>
+      <div class="field" id="f_university" hidden>
+        <label>الجامعة <span class="req">*</span></label>
+        <select id="university" onchange="onUniversityChange()"><option value="">— اختر الجامعة —</option></select>
+        <div class="err">يرجى اختيار الجامعة.</div>
+      </div>
+      <div class="field" id="f_major">
+        <label>التخصص المطلوب <span class="req">*</span></label>
+        <select id="major" disabled onchange="onMajorChange()"><option value="">اختر اسم المنحة أولاً</option></select>
+        <div class="err">يرجى اختيار التخصص المطلوب.</div>
+      </div>
+    </div>
+    <div class="field" id="f_majorFree" hidden>
+      <label>التخصص المطلوب <span class="req">*</span></label>
+      <input id="majorFree" type="text" placeholder="اكتب اسم التخصص الذي ترغب بدراسته">
+      <div class="hint" id="majorNote" hidden style="color:var(--primary-dark);font-weight:600"></div>
+      <div class="err">يرجى كتابة التخصص المطلوب.</div>
+    </div>
+    <div class="field" id="f_majorDetail" hidden>
+      <label id="majorDetailLbl">نوع الهندسة المطلوبة <span class="req">*</span></label>
+      <input id="majorDetail" type="text" placeholder="مثال: هندسة كهربائية">
+      <select id="majorDetailSel" hidden onchange="document.getElementById('majorDetail').value=this.value;clearInvalid('f_majorDetail')"><option value="">— اختر —</option></select>
+      <div class="err">هذا الحقل مطلوب.</div>
+    </div>
+
+    <div id="blockCn" hidden>
+      <div class="field" id="f_cnLang">
+        <label>لغة الدراسة <span class="req">*</span></label>
+        <select id="cnLang" onchange="onCnChange()">
+          <option value="">— اختر —</option>
+          <option>الإنجليزية</option>
+          <option>الصينية</option>
+        </select>
+        <div class="hint">عند اختيار الإنجليزية سيُطلب منك رفع إثبات اللغة في خطوة الوثائق.</div>
+        <div class="err">يرجى اختيار لغة الدراسة.</div>
+      </div>
+    </div>
+
+    <div id="blockHun" hidden>
+      <div class="divider"></div>
+      <h2 style="font-size:16.5px">بيانات منحة هنغاريا</h2>
+      <div class="sub">معلومات اللغة والطلب الهنغاري.</div>
+      <div class="grid2">
+        <div class="field" id="f_hunLang" hidden>
+          <label>لغة الدراسة <span class="req">*</span></label>
+          <select id="hunLang" onchange="onHunChange()">
+            <option value="">— اختر —</option>
+            <option>الإنجليزية</option>
+            <option>الهنغارية</option>
+          </select>
+          <div class="err">يرجى اختيار لغة الدراسة.</div>
+        </div>
+        <div class="field" id="f_hunProof" hidden>
+          <label>إثبات اللغة الإنجليزية <span class="req">*</span></label>
+          <select id="hunProof" onchange="onHunChange()"></select>
+          <div class="err">يرجى اختيار إثبات اللغة الإنجليزية.</div>
+        </div>
+      </div>
+      <div class="field" id="f_hunScore" hidden>
+        <label id="hunScoreLbl">الدرجة <span class="req">*</span></label>
+        <input id="hunScore" type="text">
+        <div class="err">هذا الحقل مطلوب.</div>
+      </div>
+      <div class="field" id="f_hunAppNo">
+        <label>رقم الطلب الهنغاري <span class="req">*</span></label>
+        <input id="hunAppNo" type="text" dir="ltr" style="text-align:left">
+        <div class="err">يرجى إدخال رقم الطلب الهنغاري.</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <span></span>
+      <button class="btn primary" onclick="nextStep()">متابعة</button>
+    </div>
+    </div><!-- /afterResidency -->
+  </section>
+
+  <!-- ========== الخطوة 2: البيانات الشخصية ========== -->
+  <section class="card" data-step="1" hidden>
+    <h2>البيانات الشخصية</h2>
+    <div class="sub">تأكد من مطابقة الأسماء والأرقام لوثيقة السفر.</div>
+
+    <div class="grid2">
+      <div class="field" id="f_nameAr">
+        <label>اسم الطالب رباعي أو ثلاثي باللغة العربية <span class="req">*</span></label>
+        <input id="nameAr" type="text" autocomplete="name">
+        <div class="err">يرجى إدخال الاسم الثلاثي على الأقل باللغة العربية.</div>
+      </div>
+      <div class="field" id="f_nameEn">
+        <label>اسم الطالب بالإنجليزية (كما في جواز السفر) <span class="req">*</span></label>
+        <input id="nameEn" type="text" dir="ltr" style="text-align:left">
+        <div class="err">يرجى إدخال الاسم بالأحرف الإنجليزية فقط.</div>
+      </div>
+      <div class="field" id="f_dob">
+        <label>تاريخ الميلاد <span class="req">*</span></label>
+        <input id="dob" type="date" dir="ltr" style="text-align:right">
+        <div class="err">يرجى إدخال تاريخ ميلاد صحيح.</div>
+      </div>
+      <div class="field" id="f_pob">
+        <label>مكان الميلاد <span class="req">*</span></label>
+        <input id="pob" type="text">
+        <div class="err">هذا الحقل مطلوب.</div>
+      </div>
+      <div class="field" id="f_country">
+        <label>بلد الإقامة <span class="req">*</span></label>
+        <select id="country">
+          <option value="">— اختر البلد —</option>
+          <option>لبنان</option>
+          <option>سوريا</option>
+          <option>الأردن</option>
+          <option>السعودية</option>
+          <option>الكويت</option>
+          <option>الإمارات</option>
+          <option>البحرين</option>
+          <option>سلطنة عُمان</option>
+          <option>مصر</option>
+          <option>قطر</option>
+          <option>ليبيا</option>
+          <option>العراق</option>
+          <option>تونس</option>
+          <option>المغرب</option>
+          <option>تركيا</option>
+          <option>غير ذلك</option>
+        </select>
+        <div class="err">يرجى اختيار بلد الإقامة.</div>
+      </div>
+      <div class="field" id="f_countryOther" hidden>
+        <label>حدّد بلد الإقامة <span class="req">*</span></label>
+        <input id="countryOther" type="text">
+        <div class="err" id="countryOtherErr">هذا الحقل مطلوب.</div>
+      </div>
+      <div class="field" id="f_address">
+        <label>العنوان <span class="opt">(اختياري)</span></label>
+        <input id="address" type="text">
+      </div>
+      <div class="field" id="f_phone">
+        <label>رقم الموبايل - الواتساب مع مقدمة البلد <span class="req">*</span></label>
+        <input id="phone" type="tel" dir="ltr" style="text-align:left" placeholder="+970 59 000 0000">
+        <div class="err">يرجى إدخال رقم صحيح يبدأ بمقدمة البلد (+).</div>
+      </div>
+      <div class="field" id="f_phone2">
+        <label>رقم بديل للموبايل - الواتساب مع مقدمة البلد <span class="req">*</span></label>
+        <input id="phone2" type="tel" dir="ltr" style="text-align:left" placeholder="+970 59 000 0000">
+        <div class="err">يرجى إدخال رقم صحيح يبدأ بمقدمة البلد (+).</div>
+      </div>
+      <div class="field" id="f_email">
+        <label>البريد الإلكتروني <span class="req">*</span></label>
+        <input id="email" type="email" dir="ltr" style="text-align:left" placeholder="name@example.com">
+        <div class="err">يرجى إدخال بريد إلكتروني صحيح.</div>
+      </div>
+      <div class="field" id="f_docType">
+        <label>نوع وثيقة السفر / الجواز <span class="req">*</span></label>
+        <select id="docType">
+          <option value="">— اختر النوع —</option>
+          <option>وثيقة لبنانية</option>
+          <option>وثيقة سورية</option>
+          <option>وثيقة مصرية</option>
+          <option>جواز أردني مؤقت</option>
+          <option>جواز أردني مؤقت - أبناء غزة</option>
+          <option>جواز أردني</option>
+          <option>جواز فلسطيني للاستخدام الخارجي</option>
+          <option>غير ذلك</option>
+        </select>
+        <div class="err">يرجى اختيار نوع الوثيقة.</div>
+      </div>
+      <div class="field" id="f_docTypeOther" hidden>
+        <label>حدّد نوع الوثيقة <span class="req">*</span></label>
+        <input id="docTypeOther" type="text">
+        <div class="err">يرجى تحديد نوع الوثيقة.</div>
+      </div>
+      <div class="field" id="f_docNum">
+        <label>رقم الوثيقة / الجواز <span class="req">*</span></label>
+        <input id="docNum" type="text" dir="ltr" style="text-align:left">
+        <div class="err">هذا الحقل مطلوب.</div>
+      </div>
+      <div class="field" id="f_docIssue">
+        <label>تاريخ الإصدار <span class="opt">(اختياري)</span></label>
+        <input id="docIssue" type="date" dir="ltr" style="text-align:right">
+      </div>
+      <div class="field" id="f_docExpiry">
+        <label>تاريخ الانتهاء <span class="req">*</span></label>
+        <input id="docExpiry" type="date" dir="ltr" style="text-align:right">
+        <div class="err">يرجى إدخال تاريخ انتهاء صحيح (مستقبلي).</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" onclick="prevStep()">السابق</button>
+      <button class="btn primary" onclick="nextStep()">متابعة</button>
+    </div>
+  </section>
+
+  <!-- ========== الخطوة 3: المؤهلات العلمية ========== -->
+  <section class="card" data-step="2" hidden>
+    <h2>المؤهلات العلمية</h2>
+    <div class="sub" id="acadSub">بيانات الثانوية العامة.</div>
+
+    <!-- الثانوية العامة -->
+    <div id="blockHS">
+      <div class="grid2">
+        <div class="field" id="f_hsSchool">
+          <label>اسم المدرسة التي تخرجت منها <span class="req">*</span></label>
+          <input id="hsSchool" type="text">
+          <div class="err">هذا الحقل مطلوب.</div>
+        </div>
+        <div class="field" id="f_hsCountry">
+          <label>البلد <span class="req">*</span></label>
+          <input id="hsCountry" type="text">
+          <div class="err">هذا الحقل مطلوب.</div>
+        </div>
+        <div class="field" id="f_hsBranch">
+          <label>الفرع <span class="req">*</span></label>
+          <input id="hsBranch" type="text" placeholder="علمي / أدبي / صناعي ...">
+          <div class="err">هذا الحقل مطلوب.</div>
+        </div>
+        <div class="field" id="f_hsYear">
+          <label>سنة التخرج <span class="req">*</span></label>
+          <input id="hsYear" type="number" min="1980" max="2030" dir="ltr" style="text-align:right">
+          <div class="err">يرجى إدخال سنة صحيحة.</div>
+        </div>
+        <div class="field" id="f_hsGpa">
+          <label>المعدل <span class="req">*</span></label>
+          <input id="hsGpa" type="text" placeholder="مثال: 95.4%">
+          <div class="err">هذا الحقل مطلوب.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- بيانات البكالوريوس (ماجستير + دكتوراه) -->
+    <div id="blockBA" hidden>
+      <div class="divider"></div>
+      <h2 style="font-size:16.5px">بيانات درجة البكالوريوس</h2>
+      <div class="sub">المؤهل الجامعي الأول.</div>
+      <div class="grid2">
+        <div class="field" id="f_baUni">
+          <label>الجامعة المانحة للدرجة <span class="req">*</span></label>
+          <input id="baUni" type="text">
+          <div class="err">هذا الحقل مطلوب.</div>
+        </div>
+        <div class="field" id="f_baCountry">
+          <label>البلد <span class="req">*</span></label>
+          <input id="baCountry" type="text">
+          <div class="err">هذا الحقل مطلوب.</div>
+        </div>
+        <div class="field" id="f_baMajor">
+          <label>التخصص <span class="req">*</span></label>
+          <input id="baMajor" type="text">
+          <div class="err">هذا الحقل مطلوب.</div>
+        </div>
+        <div class="field" id="f_baYear">
+          <label>سنة التخرج <span class="req">*</span></label>
+          <input id="baYear" type="number" min="1980" max="2030" dir="ltr" style="text-align:right">
+          <div class="err">يرجى إدخال سنة صحيحة.</div>
+        </div>
+        <div class="field" id="f_baGpa">
+          <label>المعدل <span class="req">*</span></label>
+          <input id="baGpa" type="text" placeholder="مثال: 3.6 من 4 أو 88%">
+          <div class="err">هذا الحقل مطلوب.</div>
+        </div>
+        <div class="field" id="f_baGrade">
+          <label>التقدير <span class="req">*</span></label>
+          <select id="baGrade">
+            <option value="">— اختر التقدير —</option>
+            <option>امتياز</option>
+            <option>ممتاز</option>
+            <option>جيد جداً</option>
+            <option>جيد</option>
+            <option>مقبول</option>
+            <option>لا يوجد تقدير</option>
+          </select>
+          <div class="err">يرجى اختيار التقدير.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- بيانات الماجستير (دكتوراه فقط) -->
+    <div id="blockMA" hidden>
+      <div class="divider"></div>
+      <h2 style="font-size:16.5px">بيانات درجة الماجستير</h2>
+      <div class="sub">المؤهل الجامعي الثاني.</div>
+      <div class="grid2">
+        <div class="field" id="f_maUni">
+          <label>الجامعة المانحة للدرجة <span class="req">*</span></label>
+          <input id="maUni" type="text">
+          <div class="err">هذا الحقل مطلوب.</div>
+        </div>
+        <div class="field" id="f_maCountry">
+          <label>البلد <span class="req">*</span></label>
+          <input id="maCountry" type="text">
+          <div class="err">هذا الحقل مطلوب.</div>
+        </div>
+        <div class="field" id="f_maMajor">
+          <label>التخصص <span class="req">*</span></label>
+          <input id="maMajor" type="text">
+          <div class="err">هذا الحقل مطلوب.</div>
+        </div>
+        <div class="field" id="f_maYear">
+          <label>سنة التخرج <span class="req">*</span></label>
+          <input id="maYear" type="number" min="1980" max="2030" dir="ltr" style="text-align:right">
+          <div class="err">يرجى إدخال سنة صحيحة.</div>
+        </div>
+        <div class="field" id="f_maGpa">
+          <label>المعدل <span class="req">*</span></label>
+          <input id="maGpa" type="text" placeholder="مثال: 3.8 من 4 أو 90%">
+          <div class="err">هذا الحقل مطلوب.</div>
+        </div>
+        <div class="field" id="f_maGrade">
+          <label>التقدير <span class="req">*</span></label>
+          <select id="maGrade">
+            <option value="">— اختر التقدير —</option>
+            <option>امتياز</option>
+            <option>ممتاز</option>
+            <option>جيد جداً</option>
+            <option>جيد</option>
+            <option>مقبول</option>
+            <option>لا يوجد تقدير</option>
+          </select>
+          <div class="err">يرجى اختيار التقدير.</div>
+        </div>
+        <div class="field" id="f_maThesis">
+          <label>عنوان رسالة الماجستير <span class="opt">(اختياري)</span></label>
+          <input id="maThesis" type="text">
+        </div>
+      </div>
+    </div>
+
+    <!-- أسئلة الاختصاص العالي في الطب -->
+    <div id="blockMedSpec" hidden>
+      <div class="divider"></div>
+      <h2 style="font-size:16.5px">بيانات إضافية للاختصاص العالي</h2>
+      <div class="sub">معلومات الوضع المهني الحالي.</div>
+      <div class="grid2">
+        <div class="field" id="f_medLicense">
+          <label>هل حصلت على مزاولة مهنة؟ <span class="req">*</span></label>
+          <select id="medLicense">
+            <option value="">— اختر الإجابة —</option>
+            <option>نعم</option>
+            <option>لا</option>
+          </select>
+          <div class="err">يرجى اختيار الإجابة.</div>
+        </div>
+        <div class="field" id="f_medIntern">
+          <label>هل حصلت على سنة الامتياز؟ <span class="req">*</span></label>
+          <select id="medIntern">
+            <option value="">— اختر الإجابة —</option>
+            <option>نعم</option>
+            <option>لا</option>
+          </select>
+          <div class="err">يرجى اختيار الإجابة.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- البحث العلمي (ماجستير + دكتوراه) -->
+    <div id="blockResearch" hidden>
+      <div class="divider"></div>
+      <h2 style="font-size:16.5px">البحث العلمي</h2>
+      <div class="sub" id="researchSub"></div>
+      <div class="field" id="f_researchTitle">
+        <label id="researchTitleLbl">عنوان البحث المقترح <span class="opt">(اختياري)</span></label>
+        <textarea id="researchTitle" rows="2"></textarea>
+      </div>
+      <div class="field" id="f_publications">
+        <label>المنشورات العلمية إن وجدت <span class="opt">(اختياري)</span></label>
+        <textarea id="publications" placeholder="عنوان البحث - اسم المجلة - سنة النشر (سطر لكل منشور)"></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" onclick="prevStep()">السابق</button>
+      <button class="btn primary" onclick="nextStep()">متابعة</button>
+    </div>
+  </section>
+
+  <!-- ========== الخطوة 4: رفع الوثائق ========== -->
+  <section class="card" data-step="3" hidden>
+    <h2>رفع الوثائق</h2>
+    <div class="sub">الصيغة والحجم الأقصى مكتوبان تحت اسم كل وثيقة.</div>
+    <div id="docsList"></div>
+    <div class="actions">
+      <button class="btn ghost" onclick="prevStep()">السابق</button>
+      <button class="btn primary" onclick="nextStep()">متابعة</button>
+    </div>
+  </section>
+
+  <!-- ========== الخطوة 5: الإقرار والإرسال ========== -->
+  <section class="card" data-step="4" hidden>
+    <h2>الإقرار وإرسال الطلب</h2>
+    <div class="sub">راجع ملخص طلبك ثم أكّد الإقرار لإرساله.</div>
+
+    <div class="review" id="reviewBox"></div>
+
+    <div class="field" id="f_prevRef">
+      <label>هل هذا تعديل لطلب سبق تقديمه؟ <span class="opt">(اختياري)</span></label>
+      <input id="prevRef" type="text" dir="ltr" style="text-align:left" placeholder="SCH-2026-XXXXX">
+      <div class="hint">إذا سبق أن قدّمت طلباً وتريد تعديل بياناتك، اكتب رقمه المرجعي هنا وسيُعتمد هذا الطلب الجديد بدلاً منه.</div>
+    </div>
+
+    <div class="field" id="f_notes">
+      <label>ملاحظات إضافية <span class="opt">(اختياري)</span></label>
+      <textarea id="notes" placeholder="اكتب هنا أي ملاحظة أو توضيح تود إيصاله للجنة المنح — مثل ظروف خاصة، استفسار، أو معلومة لم يغطها النموذج."></textarea>
+    </div>
+
+    <div class="decl">
+      أقر بأن جميع البيانات والمرفقات المقدمة صحيحة وكاملة، وأتحمل المسؤولية القانونية والإدارية عن أي معلومات غير صحيحة، وأوافق على جميع شروط وتعليمات التقديم للمنحة.
+    </div>
+    <div class="field" id="f_agree">
+      <label class="agree">
+        <input type="checkbox" id="agree">
+        <span>موافق على الإقرار أعلاه</span>
+      </label>
+      <div class="err">لا يمكن إرسال الطلب دون الموافقة على الإقرار.</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" onclick="prevStep()">السابق</button>
+      <button class="btn primary" id="submitBtn" onclick="submitForm()">إرسال الطلب</button>
+    </div>
+  </section>
+
+  <!-- ========== شاشة النجاح ========== -->
+  <section class="card success" data-step="5" hidden>
+    <div class="check">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2>تم استلام طلبك بنجاح</h2>
+    <div id="succName" style="font-weight:700;font-size:16.5px;margin-top:4px">—</div>
+    <div class="ref" id="refId">—</div>
+    <p>احتفظ بالرقم المرجعي أعلاه للمراجعة والمتابعة.</p>
+    <a id="waBtn" class="wa-btn" href="#" target="_blank" rel="noopener" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.511-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.884 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      انضم لمجموعة الواتساب لمتابعة إجراءات المنحة
+    </a>
+    <div class="wa-note" id="waNote" hidden>⚠ مهم جداً: الانضمام لمجموعة الواتساب <b>إلزامي</b> — عدم الانضمام سيفقدك معرفة إجراءات المنحة ومتابعة مستجداتها.</div>
+  </section>
+
+</div>
+
+<footer>جميع البيانات المقدمة تُستخدم لأغراض دراسة طلب المنحة فقط.</footer>
+
+<div class="overlay" id="overlay">
+  <div class="box">
+    <div class="spinner"></div>
+    <div style="font-weight:700">جاري إرسال الطلب...</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:4px">قد يستغرق رفع الوثائق دقيقة، لا تغلق الصفحة.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   الإعدادات — عدّل هنا فقط عند الحاجة
+   ===================================================================== */
+const CONFIG = {
+  // رابط تطبيق Google Apps Script بعد نشره (اتبع دليل التشغيل)
+  // اتركه فارغاً لتجربة النموذج بدون إرسال حقيقي (وضع تجريبي)
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz9xoMQKzehlhyVCgSxh61zjJ2LhkcPX4UofWYgvIr1uW6m-B7Cu_AkD7HjNgiRgUCX/exec",
+
+  // رابط مجموعة الواتساب لمتابعة إجراءات المنح — يظهر للطالب بعد إرسال الطلب
+  // اتركه فارغاً "" لإخفاء الزر
+  WHATSAPP_GROUP: "https://chat.whatsapp.com/GeItsIrFZBZCZRoBJREQ0R",
+
+  MAX_FILE_MB: 2,
+
+  // المنح المتاحة لكل درجة — لكل منحة: اسم + موعد انتهاء + قائمة تخصصاتها الخاصة
+  // صيغة الموعد: "2026-08-31T23:59" (سنة-شهر-يوم ثم الساعة بنظام 24)
+  // اترك deadline فارغاً "" لتبقى المنحة مفتوحة دائماً
+  // opensAt:"2026-11-15T14:00" يؤجل فتح التقديم حتى هذا الموعد
+  // active:false تعطّل المنحة (تظهر بالقائمة مع "التقديم مغلق حالياً") — احذف الخاصية لتفعيلها
+  // قائمة majors: إما نصوص مباشرة، أو مجموعات بالشكل { group:"عنوان المجموعة", items:[...] }
+  // خاصية detail (اختيارية): تفتح حقل نصي إضافي عند اختيار تخصص معيّن
+  // extraDocs: وثائق إضافية للمنحة — وثيقة بنفس معرّف وثيقة أساسية (مثل recLetters) تحل محلها لتغيير اسمها أو جعلها إجبارية
+  scholarships: {
+    bachelor: [
+      { name:"منحة الصين للبكالوريوس 2027", deadline:"2027-01-14T22:00", china:"bachelor", freeMajor:true,
+        majorNote:"يرجى كتابة التخصص كما هو مكتوب تماماً في الطلب الصيني.",
+        extraDocs:[
+          { id:"cnAppEn", title:"الطلب الصيني باللغة الإنجليزية", required:true },
+          { id:"cnAppZh", title:"الطلب الصيني باللغة الصينية", required:true },
+          { id:"csca", title:"نتيجة امتحان CSCA", required:false },
+          { id:"admission", title:"القبول الجامعي", required:false },
+          { id:"studyPlan", title:"خطة الدراسة", required:true },
+          { id:"cv", title:"السيرة الذاتية", required:true },
+          { id:"healthCert", title:"التقرير الطبي", required:true }
+        ] },
+      { name:"منحة هنغاريا للبكالوريوس 2026", active:false, deadline:"", opensAt:"2026-11-15T14:00", hungary:"bachelor", freeMajor:true,
+        onlyDocs:[ { id:"hunApp", title:"الطلب الهنغاري", required:true } ] },
+      { name:"منح بنغلادش 2027", deadline:"2026-12-19T22:00",
+        majors:[
+          "الطب البشري",
+          "طب الأسنان"
+        ],
+        extraDocs:[
+          { id:"grade10Cert", title:"شهادة الصف العاشر", required:true },
+          { id:"grade11Cert", title:"شهادة الصف الحادي عشر", required:true },
+          { id:"bangladeshGovForm", title:"طلب الحكومة البنغالية", required:true }
+        ] },
+      { name:"منحة تونس للبكالوريوس 2026", deadline:"2026-08-16T23:59",
+        majors:[
+          "علوم الإعلام والاتصال",
+          "القانون",
+          "إعلامية التصرف",
+          "الاقتصاد",
+          "الطب البشري",
+          "طب أسنان",
+          "التبنيج والإنعاش (إجازة تطبيقية)",
+          "الأدواتية الجراحية (إجازة تطبيقية)",
+          "علاج طبيعي (إجازة تطبيقية)",
+          "تصوير طبي (إجازة تطبيقية)",
+          "بيوتكنولوجيا طبية (إجازة تطبيقية)",
+          "هندسة بيوطبية (إجازة تطبيقية)",
+          "أنظمة إلكترونية (إجازة تطبيقية)",
+          "مسرح وفنون العرض",
+          "العلوم الإعلامية",
+          "الرياضيات",
+          "الصيدلة",
+          "بكالوريوس الأعمال",
+          "إدارة الأعمال (إجازة تطبيقية)",
+          "لغة وآداب وحضارة إنجليزية",
+          "هندسة مدنية (إجازة تطبيقية)",
+          "الهندسة المعمارية",
+          "مرحلة تحضيرية (علمية)",
+          "مرحلة تحضيرية بيولوجيا وجيولوجيا",
+          "الرياضيات – الذكاء الاصطناعي",
+          "الشبكات والأمن السيبراني",
+          "النظم المحولة وإنترنت الأشياء",
+          "هندسة البرمجيات والأنظمة الذكية",
+          "الأنظمة المتصلة الذكية",
+          "البيانات الذكية",
+          "الشبكات والحوسبة السحابية",
+          "تطوير البرمجيات",
+          "تطوير البرمجيات لإنترنت الأشياء",
+          "الشبكات وإنترنت الأشياء",
+          "الأنظمة الذكية، الاتصالات والأمن السيبراني",
+          "الأمن السيبراني",
+          "أنظمة إنترنت الأشياء",
+          "النظم المحولة والآلية الذكية",
+          "مرحلة تحضيرية مندمجة",
+          "هندسة إيكولوجية",
+          "الجيوماتيك",
+          "الإجازة في تحليل الأعمال والاقتصاد",
+          "البيانات الضخمة وتحليل البيانات",
+          "هندسة ذكاء اصطناعي"
+        ] },
+      { name:"منحة المغرب للبكالوريوس 2026", deadline:"2026-08-09T23:59",
+        majors:[
+          "الطب البشري (العام)",
+          "القانون الخاص",
+          "القانون العام",
+          "علوم الاقتصاد",
+          "لغة عربية",
+          "علم نفس وعلم اجتماع",
+          "فلسفة",
+          "دراسات إسلامية",
+          "ممرض متعدد الاختصاصات",
+          "ممرض في التخدير والإنعاش",
+          "تقني في الأشعة",
+          "تقني في المختبر، الحوَل (مقوم بصر)، مصحح النطق",
+          "هندسة معمارية",
+          "رياضيات – إعلاميات – فيزياء",
+          "رياضيات – إعلاميات – فيزياء – كيمياء",
+          "بيولوجيا – كيمياء – جيولوجيا",
+          "مهندس زراعي",
+          "الصحافة المكتوبة، الصحافة السمعية والبصرية",
+          "الاتصالات في المقاولات",
+          "التجارة الدولية، الإشهار التجاري والاتصال",
+          "التسويق ومراقبة التسيير، التسيير المالي والمحاسباتي، تسيير الموارد البشرية"
+        ] },
+      { name:"منحة الجزائر للبكالوريوس 2026", deadline:"2026-09-02T20:00", accessKey:"dz-files-2026",
+        majors:[
+          "الطب البشري",
+          "طب الأسنان",
+          "علوم وتكنولوجيا (الهندسة المدنية – هندسة كهرباء – الميكانيكية – معدات طبية – الهندسة الكيميائية)",
+          "إعلام آلي (هندسة كمبيوتر – هندسة برمجيات – هندسة الميكاترونكس – أمن سيبراني – علوم حاسوب)",
+          "هندسة معمارية",
+          "لغات (لغة عربية – لغة إنجليزية – لغة فرنسية)",
+          "الترجمة (عربي – إنجليزي – فرنسي)",
+          "علوم سياسية",
+          "علوم الإعلام والاتصال (الصحافة)",
+          "تاريخ – فلسفة – علم الآثار – علم المكتبات – علم الاجتماع – علم النفس",
+          "العلوم الاقتصادية والتسيير وعلوم تجارية",
+          "علوم الأرض والكون (جيولوجيا)",
+          "علوم طبيعية وحياة",
+          "حقوق",
+          "الطب البيطري",
+          "الفنون",
+          "علوم وتقنيات النشاطات البدنية والرياضية"
+        ],
+        detail:{ when:[
+          "علوم وتكنولوجيا (الهندسة المدنية – هندسة كهرباء – الميكانيكية – معدات طبية – الهندسة الكيميائية)",
+          "إعلام آلي (هندسة كمبيوتر – هندسة برمجيات – هندسة الميكاترونكس – أمن سيبراني – علوم حاسوب)",
+          "لغات (لغة عربية – لغة إنجليزية – لغة فرنسية)",
+          "الترجمة (عربي – إنجليزي – فرنسي)",
+          "تاريخ – فلسفة – علم الآثار – علم المكتبات – علم الاجتماع – علم النفس"
+        ], label:"اكتب اسم التخصص الفرعي المطلوب" } },
+      { name:"منحة موريتانيا بكالوريوس 2026", deadline:"2026-09-13T23:00",
+        hsYearMust:2026,
+        majors:[
+          "كلية الطب البشري",
+          "كلية العلوم القانونية والاقتصادية",
+          "كلية العلوم التقنية"
+        ],
+        detail:{
+          when:["كلية العلوم القانونية والاقتصادية","كلية العلوم التقنية"],
+          label:"اختر التخصص الفرعي",
+          options:{
+            "كلية العلوم القانونية والاقتصادية":["القانون","الاقتصاد"],
+            "كلية العلوم التقنية":["بيولوجي","جيولوجي","الكيمياء","الفيزياء","الرياضيات","المعلوماتية"]
+          }
+        } },
+      { name:"منحة الجامعات الحكومية الباكستانية 2026", deadline:"2026-07-30T13:00",
+        majors:[
+          "الطب البشري",
+          "طب أسنان",
+          "الصيدلة",
+          "الهندسة"
+        ],
+        detail:{ when:"الهندسة", label:"نوع الهندسة المطلوبة" } },
+      { name:"منحة بولندا 2026", deadline:"2026-07-29T23:59",
+        majors:[
+          "الطب البشري"
+        ] },
+      { name:"منحة سلطنة عمان 2026", deadline:"2026-08-04T23:59",
+        universities:[
+          { name:"جامعة مسقط — كلية الهندسة والتكنولوجيا",
+            majors:[
+              "الهندسة الكيميائية",
+              "هندسة الطاقة",
+              "بكالوريوس العلوم في الأمن السيبراني والأدلة الجنائية السيبرانية",
+              "بكالوريوس العلوم في اللوجستيات وإدارة سلسلة التوريد",
+              "بكالوريوس العلوم في اللوجستيات والنقل",
+              "بكالوريوس إدارة الموانئ والشحن المستدام"
+            ] },
+          { name:"الجامعة الوطنية — كلية التكنولوجيا",
+            majors:[
+              "بكالوريوس العلوم في الذكاء الاصطناعي",
+              "إدارة اللوجستيات والنقل",
+              "الهندسة البحرية",
+              "بكالوريوس الملاحة البحرية",
+              "الهندسة المدنية",
+              "الهندسة الكيميائية",
+              "هندسة الطاقة الكهربائية",
+              "الهندسة الميكانيكية",
+              "هندسة الحاسب الآلي",
+              "الهندسة الإلكترونية والاتصالات"
+            ] },
+          { name:"الجامعة الألمانية",
+            majors:[
+              "الهندسة الميكانيكية",
+              "الهندسة الميكانيكية — هندسة العمليات",
+              "الهندسة البيئية",
+              "بكالوريوس العلوم في الأمن السيبراني",
+              "بكالوريوس العلوم في الذكاء الاصطناعي",
+              "بكالوريوس العلوم في التخطيط العمراني والتصميم المعماري"
+            ] }
+        ],
+        hsYearMust:2026,
+        extraDocs:[
+          { id:"grade10Cert", title:"شهادة الصف العاشر", required:true },
+          { id:"grade11Cert", title:"شهادة الصف الحادي عشر", required:true }
+        ] },
+      { name:"منحة جامعة الأزهر الشريف 2026", deadline:"2026-08-13T20:20",
+        freeMajor:true }
+    ],
+    master: [
+      { name:"منحة الصين للماجستير 2027", deadline:"2027-01-14T22:00", china:"master", freeMajor:true,
+        majorNote:"يرجى كتابة التخصص كما هو مكتوب تماماً في الطلب الصيني.", langChoice:true,
+        extraDocs:[
+          { id:"recLetters", title:"رسائل التوصية", required:true },
+          { id:"cnAppEn", title:"الطلب الصيني باللغة الإنجليزية", required:true },
+          { id:"cnAppZh", title:"الطلب الصيني باللغة الصينية", required:true },
+          { id:"langProof", title:"إثبات اللغة", required:true, whenLang:"الإنجليزية" },
+          { id:"admission", title:"القبول الجامعي", required:false },
+          { id:"studyPlan", title:"خطة الدراسة", required:true },
+          { id:"cv", title:"السيرة الذاتية", required:true },
+          { id:"healthCert", title:"التقرير الطبي", required:true }
+        ] },
+      { name:"منحة هنغاريا للماجستير 2026", active:false, deadline:"", opensAt:"2026-11-15T14:00", hungary:"master", freeMajor:true,
+        onlyDocs:[ { id:"hunApp", title:"الطلب الهنغاري", required:true } ] },
+      { name:"منحة الدراسات العليا في تونس 2026 — الماجستير",
+        deadline:"2026-08-12T08:00",
+        majors:[
+          { group:"تخصصات تُدرَّس باللغة العربية", items:[
+            "الدراسات الإسلامية",
+            "التاريخ",
+            "الجغرافيا",
+            "اللغة العربية وعلومها",
+            "ماجستير بحث في علوم الأعصاب والتكنولوجيا الحيوية",
+            "ماجستير مهني في دراسات الهجرة والحوكمة والسياسات والثقافات – العلاقات الدولية"
+          ]},
+          { group:"تخصصات تُدرَّس بالفرنسية أو الإنجليزية أو لغات أخرى", items:[
+            "اللغات الأجنبية (الإنجليزية، الفرنسية، الإسبانية)",
+            "الفلسفة",
+            "التربية",
+            "القانون",
+            "العلوم السياسية",
+            "العلوم الاجتماعية",
+            "علم النفس",
+            "العلاقات الدولية",
+            "التكنولوجيا الرقمية والاتصالات",
+            "الاقتصاد",
+            "السينما والإخراج السينمائي",
+            "علوم الصحافة والإعلام",
+            "علوم الحاسوب والبرمجيات",
+            "الزراعة",
+            "الأدوية",
+            "التربية الرياضية",
+            "إدارة الأعمال",
+            "المحاسبة",
+            "مناهج وتقنيات علم الآثار",
+            "الموسيقى والعلوم الموسيقية",
+            "الفنون التشكيلية",
+            "التصميم",
+            "السينما السمعية والبصرية",
+            "المسرح وفنون العرض",
+            "التوثيق وعلوم المكتبات والأرشيف",
+            "الفيزياء",
+            "الكيمياء",
+            "الرياضيات",
+            "الأحياء",
+            "البيولوجيا التحليلية التجريبية",
+            "تكنولوجيا المعلومات والاتصال",
+            "علوم وتقنيات المياه",
+            "الشبكات الإعلامية",
+            "نظم المعلومات",
+            "بيولوجيا وجيولوجيا",
+            "علوم فلاحية وبيوتكنولوجيا وبيئة"
+          ]}
+        ] },
+      { name:"منحة الجزائر الماجستير 2026", deadline:"2026-08-27T12:00",
+        freeMajor:true }
+    ],
+    phd: [
+      { name:"منحة الصين للدكتوراه 2027", deadline:"2027-01-14T22:00", china:"phd", freeMajor:true,
+        majorNote:"يرجى كتابة التخصص كما هو مكتوب تماماً في الطلب الصيني.", langChoice:true,
+        extraDocs:[
+          { id:"proposal", title:"خطة الدراسة والبحث", required:true },
+          { id:"recLetters", title:"رسائل التوصية", required:true },
+          { id:"cnAppEn", title:"الطلب الصيني باللغة الإنجليزية", required:true },
+          { id:"cnAppZh", title:"الطلب الصيني باللغة الصينية", required:true },
+          { id:"langProof", title:"إثبات اللغة", required:true, whenLang:"الإنجليزية" },
+          { id:"admission", title:"القبول الجامعي", required:false },
+          { id:"cv", title:"السيرة الذاتية", required:true },
+          { id:"healthCert", title:"التقرير الطبي", required:true }
+        ] },
+      { name:"منحة هنغاريا للدكتوراه 2026", active:false, deadline:"", opensAt:"2026-11-15T14:00", hungary:"phd", freeMajor:true,
+        onlyDocs:[ { id:"hunApp", title:"الطلب الهنغاري", required:true } ] },
+      { name:"منحة موريتانيا للدكتوراه 2026", deadline:"2026-09-13T23:00",
+        majors:[
+          "كلية القانون",
+          "كلية الآداب والعلوم الإنسانية",
+          "كلية العلوم والتقنيات"
+        ],
+        detail:{
+          when:["كلية القانون","كلية الآداب والعلوم الإنسانية","كلية العلوم والتقنيات"],
+          label:"اختر التخصص الفرعي",
+          options:{
+            "كلية القانون":["القانون العام","القانون الخاص","العلاقات الدولية","العلوم السياسية"],
+            "كلية الآداب والعلوم الإنسانية":["اللغة والأدب العربي","التاريخ","الجغرافيا","الفلسفة","علم الاجتماع","اللغة والأدب الفرنسي"],
+            "كلية العلوم والتقنيات":["بيولوجيا","جيولوجيا","الكيمياء","الفيزياء","الرياضيات","المعلوماتية"]
+          }
+        } },
+      { name:"منحة الدراسات العليا في تونس 2026 — الدكتوراه",
+        deadline:"2026-08-12T08:00",
+        majors:[
+          { group:"تخصصات تُدرَّس باللغة العربية", items:[
+            "القانون",
+            "العلوم السياسية",
+            "الدراسات الإسلامية",
+            "التاريخ",
+            "الجغرافيا",
+            "اللغة العربية وعلومها"
+          ]},
+          { group:"تخصصات تُدرَّس بالفرنسية أو الإنجليزية أو لغات أخرى", items:[
+            "اللغات الأجنبية (الإنجليزية، الفرنسية، الإسبانية)",
+            "الفلسفة",
+            "علوم التربية",
+            "علم الاجتماع",
+            "التكنولوجيا الرقمية والاتصالات",
+            "الاقتصاد",
+            "السينما والإخراج السينمائي",
+            "علوم الصحافة والإعلام",
+            "علوم الحاسوب والبرمجيات",
+            "الزراعة",
+            "الأدوية",
+            "التربية الرياضية",
+            "إدارة الأعمال",
+            "المحاسبة",
+            "مناهج وتقنيات علم الآثار",
+            "الموسيقى والعلوم الموسيقية",
+            "الفنون التشكيلية",
+            "التصميم",
+            "السينما السمعية والبصرية",
+            "المسرح وفنون العرض",
+            "التوثيق وعلوم المكتبات والأرشيف",
+            "الفيزياء",
+            "الكيمياء",
+            "الرياضيات",
+            "الأحياء",
+            "البيولوجيا التحليلية التجريبية",
+            "تكنولوجيا المعلومات والاتصال",
+            "علوم وتقنيات المياه",
+            "الشبكات الإعلامية",
+            "نظم المعلومات",
+            "البيولوجيا والجيولوجيا"
+          ]},
+          "تخصص غير موجود في القائمة (باستثناء التخصصات الطبية)"
+        ],
+        detail:{ when:"تخصص غير موجود في القائمة (باستثناء التخصصات الطبية)", label:"اكتب اسم التخصص المطلوب" } }
+    ],
+    medSpec: [
+      { name:"منحة الاختصاص العالي في الطب 2026 (عدّل الاسم)", active:false, deadline:"",
+        majors:["أضف التخصصات الطبية هنا"] }
+    ]
+  },
+
+  // الوثائق المطلوبة لكل درجة — عدّل القوائم بحرّية
+  // required: هل الوثيقة إلزامية؟
+  // type: نوع الملف المقبول "pdf" (الافتراضي) أو "jpg"
+  // maxMB: الحد الأقصى للحجم بالميغابايت (الافتراضي MAX_FILE_MB)
+  documents: {
+    common: [
+      { id:"birthCert",  title:"شهادة الميلاد", required:true },
+      { id:"passport",   title:"صورة وثيقة السفر / الجواز", required:true },
+      { id:"healthCert", title:"شهادة خلو أمراض", required:false },
+      { id:"policeCert", title:"شهادة عدم محكومية", required:false },
+      { id:"photo",      title:"صورة شخصية بخلفية بيضاء", required:false, type:"jpg", maxMB:1 },
+      { id:"otherDocs",  title:"وثائق أخرى", required:false }
+    ],
+    bachelor: [
+      { id:"hsCert",     title:"كشف درجات الثانوية", required:true }
+    ],
+    master: [
+      { id:"hsCert",     title:"كشف درجات الثانوية", required:true },
+      { id:"baCert",     title:"شهادة البكالوريوس", required:true },
+      { id:"baTranscript", title:"كشف درجات البكالوريوس", required:true },
+      { id:"recLetters", title:"رسائل التوصية", required:false }
+    ],
+    medSpec: [
+      { id:"hsCert",     title:"كشف درجات الثانوية", required:true },
+      { id:"baCert",     title:"شهادة البكالوريوس", required:true },
+      { id:"baTranscript", title:"كشف درجات البكالوريوس", required:true },
+      { id:"recLetters", title:"رسائل التوصية", required:false }
+    ],
+    phd: [
+      { id:"hsCert",     title:"كشف درجات الثانوية", required:true },
+      { id:"baCert",     title:"شهادة البكالوريوس", required:true },
+      { id:"baTranscript", title:"كشف درجات البكالوريوس", required:true },
+      { id:"maCert",     title:"شهادة الماجستير", required:true },
+      { id:"maTranscript", title:"كشف درجات الماجستير", required:true },
+      { id:"proposal",   title:"خطة البحث المقترحة", required:false },
+      { id:"recLetters", title:"رسائل التوصية", required:false }
+    ]
+  }
+};
+
+const DEGREES = [
+  { id:"bachelor", title:"بكالوريوس", desc:"الدرجة الجامعية الأولى",
+    icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>' },
+  { id:"master", title:"ماجستير", desc:"الدراسات العليا",
+    icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
+  { id:"phd", title:"دكتوراه", desc:"الدرجة العلمية الأعلى",
+    icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>' },
+  { id:"medSpec", title:"الاختصاص العالي في الطب", desc:"للأطباء خريجي البكالوريوس",
+    icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>' }
+];
+
+const STEPS = ["بيانات المنحة","البيانات الشخصية","المؤهلات العلمية","الوثائق","الإقرار"];
+
+/* ===================== الحالة ===================== */
+let state = { step:0, degree:"", files:{} };
+
+/* ===================== بناء الواجهة ===================== */
+function buildStepper(){
+  const el = document.getElementById("stepper");
+  el.innerHTML = STEPS.map((t,i)=>`
+    <div class="step ${i===state.step?'active':''} ${i<state.step?'done':''}">
+      <span class="num">${i<state.step?'✓':(i+1)}</span>
+      <span class="lbl">${t}</span>
+    </div>`).join("");
+}
+
+function buildDegrees(){
+  const g = document.getElementById("degreeGrid");
+  g.innerHTML = DEGREES.map(d=>`
+    <div class="degree ${state.degree===d.id?'selected':''}" onclick="selectDegree('${d.id}')" role="button" tabindex="0"
+         onkeydown="if(event.key==='Enter')selectDegree('${d.id}')">
+      <div class="icon">${d.icon}</div>
+      <div><div class="t">${d.title}</div><div class="d">${d.desc}</div></div>
+    </div>`).join("");
+}
+
+function onResidencyChange(){
+  const yes = v("residency")==="نعم";
+  document.getElementById("ministryBox").hidden = !yes;
+  document.getElementById("afterResidency").hidden = yes || !v("residency");
+  clearInvalid("f_residency");
+}
+
+function selectDegree(id){
+  state.degree = id;
+  state.files = {};       // إعادة تعيين الملفات لأن القائمة تتغير
+  buildDegrees();
+  buildScholarships();
+  syncUniversity();
+  buildMajors();
+  clearInvalid("f_degree");
+  applyDegreeToAcademics();
+  onHunChange();
+  onMajorNote();
+  onCnChange();   // يعيد بناء قائمة الوثائق أيضاً
+}
+
+/* حقل الجامعة — يظهر فقط للمنح التي تحدد جامعات */
+function currentSch(){ return schByName(document.getElementById("scholarship").value); }
+function currentUni(){
+  const sel = currentSch();
+  if(!sel || !sel.universities) return null;
+  return sel.universities.find(u=>u.name===document.getElementById("university").value) || null;
+}
+
+function syncUniversity(){
+  const sel = currentSch();
+  const f = document.getElementById("f_university");
+  const u = document.getElementById("university");
+  if(sel && sel.universities && !schUnavailable(sel)){
+    f.hidden = false;
+    u.innerHTML = '<option value="">— اختر الجامعة —</option>' +
+      sel.universities.map(x=>`<option>${x.name}</option>`).join("");
+  } else {
+    f.hidden = true;
+    u.innerHTML = '<option value="">— اختر الجامعة —</option>';
+  }
+  clearInvalid("f_university");
+}
+
+function onUniversityChange(){
+  clearInvalid("f_university");
+  buildMajors();
+}
+
+/* التخصصات مرتبطة بالمنحة المختارة */
+function buildMajors(){
+  const m = document.getElementById("major");
+  const sel = currentSch();
+  const free = !!(sel && !schUnavailable(sel) && sel.freeMajor);
+  document.getElementById("f_major").hidden = free;
+  document.getElementById("f_majorFree").hidden = !free;
+  if(!free){ document.getElementById("majorFree").value=""; }
+  clearInvalid("f_majorFree");
+  if(free){
+    m.innerHTML = '<option value=""></option>';
+    clearInvalid("f_major");
+    onMajorChange();
+    return;
+  }
+  if(sel && !schUnavailable(sel)){
+    if(sel.universities){
+      const uni = currentUni();
+      if(uni){
+        m.disabled = false;
+        m.innerHTML = '<option value="">— اختر التخصص —</option>' +
+          uni.majors.map(x=>`<option>${x}</option>`).join("");
+      } else {
+        m.disabled = true;
+        m.innerHTML = '<option value="">اختر الجامعة أولاً</option>';
+      }
+    } else {
+      m.disabled = false;
+      m.innerHTML = '<option value="">— اختر التخصص —</option>' +
+        (sel.majors||[]).map(x=>{
+          if(typeof x === "string") return `<option>${x}</option>`;
+          return `<optgroup label="${x.group}">` +
+                 (x.items||[]).map(i=>`<option>${i}</option>`).join("") +
+                 `</optgroup>`;
+        }).join("");
+    }
+  } else {
+    m.disabled = true;
+    m.innerHTML = '<option value="">اختر اسم المنحة أولاً</option>';
+  }
+  clearInvalid("f_major");
+  onMajorChange();
+}
+
+/* حقل تفصيلي إضافي يظهر عند اختيار تخصص معيّن (مثل نوع الهندسة) */
+function detailActive(){
+  const sel = currentSch();
+  if(!sel || !sel.detail) return null;
+  const w = sel.detail.when;
+  const match = Array.isArray(w) ? w.includes(v("major")) : v("major")===w;
+  return match ? sel.detail : null;
+}
+
+function onMajorChange(){
+  const d = detailActive();
+  const f = document.getElementById("f_majorDetail");
+  const inp = document.getElementById("majorDetail");
+  const sel = document.getElementById("majorDetailSel");
+  f.hidden = !d;
+  if(d){
+    document.getElementById("majorDetailLbl").innerHTML = d.label + ' <span class="req">*</span>';
+    const opts = d.options ? (Array.isArray(d.options) ? d.options : d.options[v("major")]) : null;
+    if(opts && opts.length){
+      sel.innerHTML = '<option value="">— اختر —</option>' + opts.map(o=>`<option value="${o}">${o}</option>`).join("");
+      if(!opts.includes(inp.value)) inp.value = "";
+      sel.value = inp.value;
+      sel.hidden = false; inp.style.display = "none";
+    }else{
+      sel.hidden = true; inp.style.display = "";
+    }
+  }else{
+    inp.value = ""; sel.hidden = true; inp.style.display = "";
+    clearInvalid("f_majorDetail");
+  }
+  clearInvalid("f_major");
+}
+
+function onScholarshipChange(){
+  updateSchHint(false);
+  syncUniversity();
+  buildMajors();
+  onHunChange();
+  onMajorNote();
+  onCnChange();
+  clearInvalid("f_scholarship");
+}
+
+
+
+/* ===== منحة الصين: لغة الدراسة (ماجستير/دكتوراه) ===== */
+function cnLangActive(){ const sc=currentSch(); return !!(sc && sc.langChoice); }
+function onCnChange(){
+  const on=cnLangActive();
+  document.getElementById("blockCn").hidden=!on;
+  if(!on) document.getElementById("cnLang").value="";
+  clearInvalid("f_cnLang");
+  buildDocs();
+}
+function onMajorNote(){
+  const sc=currentSch(), n=document.getElementById("majorNote");
+  n.textContent = (sc && sc.majorNote) ? "⚠ " + sc.majorNote : "";
+  n.hidden = !n.textContent;
+}
+
+/* ===== منحة هنغاريا: حقول مشروطة ===== */
+function hunActive(){ const s=currentSch(); return (s && s.hungary) ? s.hungary : ""; }
+function onHunChange(){
+  const deg=hunActive();
+  document.getElementById("blockHun").hidden = !deg;
+  const fLang=document.getElementById("f_hunLang"), fProof=document.getElementById("f_hunProof"),
+        fScore=document.getElementById("f_hunScore"), proof=document.getElementById("hunProof");
+  if(!deg){ ["hunLang","hunProof","hunScore","hunAppNo"].forEach(id=>{document.getElementById(id).value="";});
+            fLang.hidden=fProof.hidden=fScore.hidden=true; return; }
+  const bach = deg==="bachelor";
+  fLang.hidden = !bach;
+  if(!bach) document.getElementById("hunLang").value="";
+  const needProof = bach ? v("hunLang")==="الإنجليزية" : true;
+  fProof.hidden = !needProof;
+  if(needProof){
+    const opts = bach ? ["TOEFL","IELTS"] : ["TOEFL","IELTS","غير ذلك"];
+    const cur = proof.value;
+    proof.innerHTML = '<option value="">— اختر —</option>' + opts.map(o=>`<option value="${o}">${o}</option>`).join("");
+    proof.value = opts.includes(cur) ? cur : "";
+  } else { proof.value=""; }
+  const pv = proof.value;
+  fScore.hidden = !(needProof && pv);
+  document.getElementById("hunScoreLbl").innerHTML =
+    (pv==="غير ذلك" ? "اكتب إثبات اللغة الإنجليزية" : "الدرجة") + ' <span class="req">*</span>';
+  if(fScore.hidden) document.getElementById("hunScore").value="";
+}
+function hunValid(){
+  let ok=true;
+  if(!hunActive()) return true;
+  const bach = hunActive()==="bachelor";
+  if(bach) ok = mark("f_hunLang", !v("hunLang")) && ok;
+  const needProof = bach ? v("hunLang")==="الإنجليزية" : true;
+  if(needProof){
+    ok = mark("f_hunProof", !v("hunProof")) && ok;
+    if(v("hunProof")) ok = mark("f_hunScore", !v("hunScore")) && ok;
+  }
+  ok = mark("f_hunAppNo", !v("hunAppNo")) && ok;
+  return ok;
+}
+function hunReviewRows(){
+  if(!hunActive()) return [];
+  return [["لغة الدراسة", v("hunLang")], ["إثبات اللغة الإنجليزية", v("hunProof")],
+          [v("hunProof")==="غير ذلك" ? "إثبات اللغة (نص)" : "الدرجة", v("hunScore")],
+          ["رقم الطلب الهنغاري", v("hunAppNo")]];
+}
+
+/* ===== مواعيد المنح ===== */
+function schList(){ return state.degree ? CONFIG.scholarships[state.degree] : []; }
+function schByName(name){ return schList().find(s=>s.name===name); }
+// منحة بمفتاح دخول (accessKey) تظهر "انتهى التقديم" لمن لا يحمل رابطها الخاص ?access=المفتاح
+function hasAccess(s){
+  if(!s.accessKey) return true;
+  return new URLSearchParams(location.search).get("access") === s.accessKey;
+}
+function schClosed(s){ return (s.deadline && new Date() > new Date(s.deadline)) || !hasAccess(s); }
+
+// بوابة الصفحة الرئيسية: إظهار نموذج التقديم
+function startApply(){
+  document.getElementById("landing").style.display = "none";
+  document.getElementById("mainWrap").style.display = "";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function schInactive(s){ return s.active === false; }
+function schNotOpen(s){ return !!(s.opensAt && new Date() < new Date(s.opensAt)); }
+function schUnavailable(s){ return schInactive(s) || schClosed(s) || schNotOpen(s); }
+function fmtDate(str){
+  const d = new Date(str);
+  return d.toLocaleDateString("ar",{year:"numeric",month:"long",day:"numeric"}) +
+         " الساعة " + d.toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"});
+}
+
+function buildScholarships(){
+  const s = document.getElementById("scholarship");
+  const list = schList();
+  const allUnavailable = list.length && list.every(schUnavailable);
+  s.innerHTML = '<option value="">— اختر المنحة —</option>' + list.map(item=>{
+    const suffix = schNotOpen(item) ? ' — يفتح التقديم ' + fmtDate(item.opensAt) :
+                   schClosed(item) ? ' — انتهى التقديم' :
+                   schInactive(item) ? ' — التقديم مغلق حالياً' : '';
+    return `<option value="${item.name}" ${schUnavailable(item)?'disabled':''}>${item.name}${suffix}</option>`;
+  }).join("");
+  updateSchHint(allUnavailable);
+}
+
+function updateSchHint(allUnavailable){
+  const h = document.getElementById("schHint");
+  const sel = schByName(document.getElementById("scholarship").value);
+  if(allUnavailable){
+    h.textContent = "عذراً، التقديم غير متاح حالياً لمنح هذه الدرجة.";
+    h.style.color = "var(--error)";
+  } else if(sel && schNotOpen(sel)){
+    h.textContent = "التقديم على هذه المنحة غير متاح حالياً، ويفتح " + fmtDate(sel.opensAt);
+    h.style.color = "var(--error)";
+  } else if(sel && sel.deadline){
+    h.textContent = "آخر موعد للتقديم على هذه المنحة: " + fmtDate(sel.deadline);
+    h.style.color = "var(--primary-dark)";
+  } else {
+    h.textContent = "";
+  }
+}
+
+function applyDegreeToAcademics(){
+  const d = state.degree;
+  document.getElementById("blockBA").hidden = (d==="bachelor" || !d);
+  document.getElementById("blockMA").hidden = (d!=="phd");
+  document.getElementById("blockMedSpec").hidden = (d!=="medSpec");
+  document.getElementById("blockResearch").hidden = (d==="bachelor" || d==="medSpec" || !d);
+  document.getElementById("acadSub").textContent =
+    d==="bachelor" ? "بيانات الثانوية العامة." :
+    d==="master"   ? "بيانات الثانوية العامة والبكالوريوس." :
+    d==="medSpec"  ? "بيانات الثانوية العامة وشهادة البكالوريوس في الطب." :
+    d==="phd"      ? "بيانات الثانوية العامة والبكالوريوس والماجستير." : "بيانات الثانوية العامة.";
+  document.getElementById("researchTitleLbl").innerHTML =
+    (d==="phd" ? "عنوان أطروحة الدكتوراه المقترح" : "عنوان البحث المقترح") + ' <span class="opt">(اختياري)</span>';
+  document.getElementById("researchSub").textContent =
+    d==="phd" ? "معلومات أساسية عن مشروعك البحثي المقترح." :
+    "اذكر توجهك البحثي المبدئي إن وُجد.";
+}
+
+function activeDocs(){
+  if(!state.degree) return [];
+  const sel = currentSch();
+  if(sel && !schUnavailable(sel) && sel.onlyDocs) return sel.onlyDocs;
+  const extra = (sel && !schUnavailable(sel) && sel.extraDocs) ? sel.extraDocs.filter(d=>!d.whenLang || d.whenLang===v("cnLang")) : [];
+  // وثيقة إضافية بنفس معرّف وثيقة أساسية تحل محلها في مكانها (لتغيير اسمها أو جعلها إجبارية لهذه المنحة فقط)
+  const baseIds = new Set([...CONFIG.documents[state.degree], ...CONFIG.documents.common].map(d=>d.id));
+  const over = {};
+  extra.forEach(d=>{ if(baseIds.has(d.id)) over[d.id] = d; });
+  const apply = list => list.map(d=> over[d.id] ? { ...d, ...over[d.id] } : d);
+  return [...apply(CONFIG.documents[state.degree]), ...extra.filter(d=>!baseIds.has(d.id)), ...apply(CONFIG.documents.common)];
+}
+
+const DOC_TYPES = {
+  pdf: { label:"PDF", accept:"application/pdf", mimes:["application/pdf"], ext:[".pdf"] },
+  jpg: { label:"JPG", accept:"image/jpeg", mimes:["image/jpeg"], ext:[".jpg",".jpeg"] }
+};
+function docType(doc){ return DOC_TYPES[doc.type || "pdf"]; }
+function docMax(doc){ return doc.maxMB || CONFIG.MAX_FILE_MB; }
+
+function buildDocs(){
+  const list = document.getElementById("docsList");
+  list.innerHTML = activeDocs().map(doc=>{
+    const f = state.files[doc.id];
+    const t = docType(doc);
+    return `
+    <div class="doc ${f?'ok':''}" id="doc_${doc.id}">
+      <div class="info">
+        <div class="t">${doc.title} ${doc.required?'<span style="color:var(--error)">*</span>':''}</div>
+        <div class="s">${t.label} فقط — حتى ${docMax(doc)} ميغابايت</div>
+        ${f?`<div class="fname">✓ ${f.name}</div>`:''}
+      </div>
+      <button class="pick" type="button" onclick="document.getElementById('file_${doc.id}').click()">${f?'تغيير الملف':'اختيار ملف'}</button>
+      <input type="file" id="file_${doc.id}" accept="${t.accept}" hidden onchange="onFile('${doc.id}', this)">
+    </div>`;
+  }).join("");
+}
+
+function onFile(id, input){
+  const file = input.files[0];
+  if(!file) return;
+  const doc = activeDocs().find(d=>d.id===id);
+  const t = docType(doc);
+  const nameOk = t.ext.some(e=>file.name.toLowerCase().endsWith(e));
+  if(!t.mimes.includes(file.type) && !nameOk){
+    showToast(`ملف "${doc.title}" يجب أن يكون بصيغة ${t.label} فقط.`); input.value=""; return;
+  }
+  if(file.size > docMax(doc) * 1024 * 1024){
+    showToast(`حجم ملف "${doc.title}" يتجاوز ${docMax(doc)} ميغابايت.`); input.value=""; return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    state.files[id] = { name:file.name, mime:t.mimes[0], base64: reader.result.split(",")[1] };
+    buildDocs();
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ===================== التحقق ===================== */
+const v = id => document.getElementById(id).value.trim();
+function mark(fid, bad){ document.getElementById(fid).classList.toggle("invalid", bad); return !bad; }
+function clearInvalid(fid){ document.getElementById(fid).classList.remove("invalid"); }
+
+function validateStep(i){
+  let ok = true;
+  if(i===0){
+    ok = mark("f_residency", !v("residency")) && ok;
+    if(v("residency")==="نعم"){ onResidencyChange(); return false; }
+    ok = mark("f_degree", !state.degree) && ok;
+    const sel = schByName(v("scholarship"));
+    ok = mark("f_scholarship", !sel || schUnavailable(sel)) && ok;
+    if(sel && sel.universities) ok = mark("f_university", !v("university")) && ok;
+    if(sel && sel.freeMajor){
+      ok = mark("f_majorFree", !v("majorFree")) && ok;
+    } else {
+      ok = mark("f_major", !v("major")) && ok;
+      if(detailActive()) ok = mark("f_majorDetail", !v("majorDetail")) && ok;
+    }
+    ok = hunValid() && ok;
+    if(cnLangActive()) ok = mark("f_cnLang", !v("cnLang")) && ok;
+  }
+  if(i===1){
+    const naVal = v("nameAr");
+    const naErr = document.querySelector("#f_nameAr .err");
+    if(naVal && !/^[\u0600-\u06FF\s]+$/.test(naVal)){
+      naErr.textContent = "يرجى كتابة الاسم بالأحرف العربية فقط.";
+      ok = mark("f_nameAr", true) && ok;
+    } else {
+      naErr.textContent = "يرجى إدخال الاسم الثلاثي على الأقل باللغة العربية.";
+      ok = mark("f_nameAr", naVal.split(/\s+/).filter(Boolean).length < 3) && ok;
+    }
+    ok = mark("f_nameEn", !/^[A-Za-z][A-Za-z\s.'-]{4,}$/.test(v("nameEn"))) && ok;
+    ok = mark("f_dob", !v("dob") || new Date(v("dob")) >= new Date()) && ok;
+    ok = mark("f_pob", !v("pob")) && ok;
+    ok = mark("f_country", !v("country")) && ok;
+    if(v("country")==="غير ذلك"){
+      const co = v("countryOther");
+      const coErr = document.getElementById("countryOtherErr");
+      if(!co){
+        coErr.textContent = "هذا الحقل مطلوب.";
+        ok = mark("f_countryOther", true) && ok;
+      } else if(isPalestine(co)){
+        coErr.textContent = "هذا الطلب خاص بطلبة الشتات — على المقيمين في فلسطين التقديم من خلال موقع وزارة التربية والتعليم الفلسطينية.";
+        ok = mark("f_countryOther", true) && ok;
+        showToast("هذا الطلب خاص بطلبة الشتات، وعليك التقديم من خلال وزارة التربية والتعليم.");
+      } else {
+        mark("f_countryOther", false);
+      }
+    }
+    const phoneRe = /^\+\d[\d\s-]{7,}$/;
+    ok = mark("f_phone", !phoneRe.test(v("phone"))) && ok;
+    ok = mark("f_phone2", !phoneRe.test(v("phone2"))) && ok;
+    ok = mark("f_email", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) && ok;
+    ok = mark("f_docType", !v("docType")) && ok;
+    if(v("docType")==="غير ذلك") ok = mark("f_docTypeOther", !v("docTypeOther")) && ok;
+    ok = mark("f_docNum", !v("docNum")) && ok;
+    ok = mark("f_docExpiry", !v("docExpiry") || new Date(v("docExpiry")) <= new Date()) && ok;
+  }
+  if(i===2){
+    ["hsSchool","hsCountry","hsBranch","hsYear","hsGpa"].forEach(id=>{ ok = mark("f_"+id, !v(id)) && ok; });
+    const selSch = currentSch();
+    const yearErr = document.querySelector("#f_hsYear .err");
+    if(selSch && selSch.hsYearMust){
+      yearErr.textContent = "هذه المنحة متاحة لخريجي سنة " + selSch.hsYearMust + " فقط.";
+      ok = mark("f_hsYear", v("hsYear") !== String(selSch.hsYearMust)) && ok;
+    } else {
+      yearErr.textContent = "يرجى إدخال سنة صحيحة.";
+    }
+    if(state.degree!=="bachelor"){
+      ["baUni","baCountry","baMajor","baYear","baGpa","baGrade"].forEach(id=>{ ok = mark("f_"+id, !v(id)) && ok; });
+    }
+    if(state.degree==="phd"){
+      ["maUni","maCountry","maMajor","maYear","maGpa","maGrade"].forEach(id=>{ ok = mark("f_"+id, !v(id)) && ok; });
+    }
+    if(state.degree==="medSpec"){
+      ok = mark("f_medLicense", !v("medLicense")) && ok;
+      ok = mark("f_medIntern", !v("medIntern")) && ok;
+    }
+  }
+  if(i===3){
+    activeDocs().forEach(doc=>{
+      const bad = doc.required && !state.files[doc.id];
+      document.getElementById("doc_"+doc.id).classList.toggle("invalid", bad);
+      if(bad) ok = false;
+    });
+    if(!ok) showToast("يرجى رفع جميع الوثائق الإلزامية المحددة بعلامة *");
+  }
+  if(i===4){
+    ok = mark("f_agree", !document.getElementById("agree").checked) && ok;
+  }
+  if(!ok && i!==3) showToast("يرجى تصحيح الحقول المحددة باللون الأحمر.");
+  return ok;
+}
+
+/* ===================== التنقل ===================== */
+function showStep(i){
+  document.querySelectorAll("[data-step]").forEach(s=>{
+    s.hidden = Number(s.dataset.step)!==i;
+  });
+  state.step = i;
+  buildStepper();
+  if(i===4) buildReview();
+  window.scrollTo({top:0});
+}
+function nextStep(){ if(validateStep(state.step)) showStep(state.step+1); }
+function prevStep(){ showStep(state.step-1); }
+
+/* ===================== المراجعة ===================== */
+function buildReview(){
+  const dg = DEGREES.find(d=>d.id===state.degree);
+  const rows = (title, arr)=>`
+    <div class="rh">${title}</div>
+    ${arr.filter(r=>r[1]).map(r=>`<div class="rrow"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join("")}`;
+
+  let html = rows("بيانات المنحة", [
+    ["الدرجة العلمية", dg?dg.title:""],
+    ["اسم المنحة", v("scholarship")],
+    ["الجامعة", currentUni() ? currentUni().name : ""],
+    ["التخصص المطلوب", fullMajorText()],
+    ...hunReviewRows(),
+    ["لغة الدراسة", cnLangActive() ? v("cnLang") : ""]
+  ]);
+  html += rows("البيانات الشخصية", [
+    ["الاسم بالعربية", v("nameAr")],
+    ["الاسم بالإنجليزية", v("nameEn")],
+    ["تاريخ الميلاد", v("dob")],
+    ["البريد الإلكتروني", v("email")],
+    ["رقم الواتساب", v("phone")],
+    ["نوع الوثيقة", v("docType")==="غير ذلك"?v("docTypeOther"):v("docType")],
+    ["رقم الوثيقة", v("docNum")]
+  ]);
+  if(state.degree!=="bachelor"){
+    html += rows("بيانات البكالوريوس", [
+      ["الجامعة", v("baUni")], ["التخصص", v("baMajor")],
+      ["المعدل", v("baGpa")], ["التقدير", v("baGrade")]
+    ]);
+  }
+  if(state.degree==="phd"){
+    html += rows("بيانات الماجستير", [
+      ["الجامعة", v("maUni")], ["التخصص", v("maMajor")],
+      ["المعدل", v("maGpa")], ["التقدير", v("maGrade")]
+    ]);
+  }
+  if(state.degree==="medSpec"){
+    html += rows("بيانات الاختصاص العالي", [
+      ["مزاولة المهنة", v("medLicense")],
+      ["سنة الامتياز", v("medIntern")]
+    ]);
+  }
+  html += rows("الوثائق المرفقة",
+    activeDocs().filter(d=>state.files[d.id]).map(d=>[d.title, state.files[d.id].name])
+  );
+  document.getElementById("reviewBox").innerHTML = html;
+}
+
+/* ===================== الإرسال ===================== */
+function fullMajorText(){
+  const sel = currentSch();
+  if(sel && sel.freeMajor) return v("majorFree");
+  return detailActive() ? v("major") + " — " + v("majorDetail") : v("major");
+}
+
+function collectData(){
+  const dg = DEGREES.find(d=>d.id===state.degree);
+  const uni = currentUni();
+  const fullMajor = (uni ? uni.name + " | " : "") + fullMajorText();
+  return {
+    diasporaDecl: v("residency"),
+    degree: dg.title, degreeId: state.degree,
+    scholarship: v("scholarship"), major: fullMajor,
+    university: uni ? uni.name : "",
+    majorDetail: detailActive() ? v("majorDetail") : "",
+    nameAr: v("nameAr"), nameEn: v("nameEn"), dob: v("dob"), pob: v("pob"),
+    country: v("country")==="غير ذلك" ? v("countryOther") : v("country"), address: v("address"),
+    phone: v("phone").replace(/[\s-]/g,""), phone2: v("phone2").replace(/[\s-]/g,""), email: v("email"),
+    docType: v("docType")==="غير ذلك" ? "غير ذلك: "+v("docTypeOther") : v("docType"),
+    docNum: v("docNum"), docIssue: v("docIssue"), docExpiry: v("docExpiry"),
+    hsSchool: v("hsSchool"), hsCountry: v("hsCountry"), hsBranch: v("hsBranch"),
+    hsYear: v("hsYear"), hsGpa: v("hsGpa"),
+    baUni: v("baUni"), baCountry: v("baCountry"), baMajor: v("baMajor"),
+    baYear: v("baYear"), baGpa: v("baGpa"), baGrade: v("baGrade"),
+    maUni: v("maUni"), maCountry: v("maCountry"), maMajor: v("maMajor"),
+    maYear: v("maYear"), maGpa: v("maGpa"), maGrade: v("maGrade"), maThesis: v("maThesis"),
+    researchTitle: v("researchTitle"), publications: v("publications"),
+    cnLang: cnLangActive() ? v("cnLang") : "", hunLang: v("hunLang"), hunProof: v("hunProof"), hunScore: v("hunScore"), hunAppNo: v("hunAppNo"),
+    medLicense: v("medLicense"), medIntern: v("medIntern"),
+    notes: (v("prevRef") ? "⚠ تعديل للطلب السابق رقم: " + v("prevRef") + (v("notes") ? " — " : "") : "") + v("notes"),
+    files: activeDocs().filter(d=>state.files[d.id]).map(d=>({
+      label: d.title, ...state.files[d.id]
+    }))
+  };
+}
+
+function isPalestine(text){
+  const t = String(text).replace(/\s/g,"").toLowerCase();
+  return ["فلسطين","palestin","غزة","غزه","gaza","قطاع","الضفة","الضفه","القدس","jerusalem",
+          "رامالله","نابلس","الخليل","hebron","جنين","طولكرم","قلقيلية","قلقيليه","بيتلحم",
+          "أريحا","اريحا","طوباس","سلفيت","رفح","خانيونس","ديرالبلح","النصيرات","جباليا"]
+         .some(k => t.indexOf(k) !== -1);
+}
+
+function makeRefId(){
+  return "SCH-" + new Date().getFullYear() + "-" +
+         Math.random().toString(36).substring(2,7).toUpperCase();
+}
+
+async function submitForm(){
+  const sel = schByName(v("scholarship"));
+  if(sel && schUnavailable(sel)){
+    buildScholarships();
+    showToast("عذراً، التقديم على هذه المنحة غير متاح.");
+    showStep(0);
+    return;
+  }
+  if(v("residency")!=="لا"){ showStep(0); onResidencyChange(); return; }
+  const finalCountry = v("country")==="غير ذلك" ? v("countryOther") : v("country");
+  if(isPalestine(finalCountry)){
+    showToast("هذا الطلب خاص بطلبة الشتات، وعليك التقديم من خلال وزارة التربية والتعليم.");
+    showStep(1);
+    return;
+  }
+  if(!validateStep(4)) return;
+  const overlay = document.getElementById("overlay");
+  const btn = document.getElementById("submitBtn");
+  overlay.classList.add("show"); btn.disabled = true;
+
+  try{
+    let refId = makeRefId();   // الرقم يتولد هنا ويُعرض دائماً مهما كان رد الخادم
+    if(!CONFIG.SCRIPT_URL){
+      // وضع تجريبي: لا يوجد إرسال حقيقي
+      await new Promise(r=>setTimeout(r,1200));
+      refId = "DEMO-" + Date.now().toString().slice(-6);
+    } else {
+      const payload = collectData();
+      payload.refId = refId;   // نفس الرقم يُسجل في الجدول
+      const res = await fetch(CONFIG.SCRIPT_URL, {
+        method:"POST",
+        headers:{ "Content-Type":"text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if(!data.ok) throw new Error(data.error || "فشل الإرسال");
+      if(data.refId) refId = data.refId;
+    }
+    document.getElementById("refId").textContent = refId;
+    document.getElementById("succName").textContent = v("nameAr") || "";
+    if(CONFIG.WHATSAPP_GROUP){
+      const wa = document.getElementById("waBtn");
+      wa.href = CONFIG.WHATSAPP_GROUP;
+      wa.hidden = false;
+      document.getElementById("waNote").hidden = false;
+    }
+    showStep(5);
+    document.getElementById("stepper").style.display="none";
+  }catch(err){
+    console.error(err);
+    showToast("تعذر إرسال الطلب. تحقق من اتصالك بالإنترنت وحاول مجدداً.");
+  }finally{
+    overlay.classList.remove("show"); btn.disabled = false;
+  }
+}
+
+/* ===================== أدوات ===================== */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 4200);
+}
+
+document.getElementById("country").addEventListener("change", e=>{
+  document.getElementById("f_countryOther").hidden = e.target.value !== "غير ذلك";
+  if(e.target.value !== "غير ذلك"){ document.getElementById("countryOther").value=""; clearInvalid("f_countryOther"); }
+});
+
+document.getElementById("docType").addEventListener("change", e=>{
+  document.getElementById("f_docTypeOther").hidden = e.target.value !== "غير ذلك";
+});
+
+/* تشغيل */
+buildStepper();
+buildDegrees();
+</script>
+</body>
+</html>
