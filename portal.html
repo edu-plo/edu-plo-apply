@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>نموذج الاستعلام الموحد — دائرة التربية والتعليم العالي</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1A1A1A; --primary-dark:#0D0D0D; --primary-soft:#E8E8E8;
+  --accent:#2D2D2D; --gold:#B45309;
+  --ink:#2A2A2A; --muted:#555555; --line:#D4D4D4;
+  --bg:#EAEAEA; --surface:#E4E4E4; --card:#F5F5F5;
+  --error:#991B1B; --error-bg:#FEF2F2;
+  --ok-bg:#DCFCE7; --ok-fg:#166534;
+  --warn-bg:#FEF9C3; --warn-fg:#854D0E;
+  --bad-bg:#FEF2F2; --bad-fg:#991B1B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'IBM Plex Sans Arabic',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+}
+
+/* ═══ ترويسة ═══ */
+header{
+  background:linear-gradient(160deg,#2C2C2C,#404040,#333333);
+  text-align:center;
+  padding:30px 16px 76px;
+  position:relative;
+  overflow:hidden;
+}
+header::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,.04) 0%,transparent 60%);
+}
+header .org-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:99px;padding:5px 16px;
+  font-size:12px;font-weight:600;color:rgba(255,255,255,.8);
+  margin-bottom:16px;
+  letter-spacing:.02em;
+}
+header .org-badge .dot{width:6px;height:6px;border-radius:50%;background:#9CA3AF}
+header h1{font-size:21px;font-weight:700;color:#F0F0F0;letter-spacing:.01em}
+header p{font-size:13px;color:rgba(255,255,255,.55);margin-top:6px}
+
+/* ═══ محتوى ═══ */
+.wrap{max-width:640px;margin:-52px auto 48px;padding:0 14px}
+
+/* ═══ منطقة الطالب (مميزة) ═══ */
+#profileCard{
+  background:linear-gradient(135deg,#333333,#484848);
+  border-radius:18px 18px 0 0;
+  padding:22px 20px 20px;
+  border:1px solid #555555;
+  border-bottom:none;
+  position:relative;
+}
+#profileCard h2{font-size:17px;font-weight:700;color:#F0F0F0}
+#profileCard .hint{font-size:12.5px;color:rgba(255,255,255,.55);margin-top:4px}
+.closex{
+  position:absolute;top:14px;left:14px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:8px;width:34px;height:34px;
+  cursor:pointer;font-size:16px;color:rgba(255,255,255,.7);
+  font-weight:700;transition:all .2s;
+}
+.closex:hover{background:rgba(255,255,255,.2);color:#fff}
+
+/* جسم النموذج */
+.body-card{
+  background:#F6F6F6;
+  border:1px solid var(--line);
+  border-top:none;
+  border-radius:0 0 18px 18px;
+  padding:20px 20px 24px;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);
+}
+
+/* بطاقة الدخول */
+.card{
+  background:#F6F6F6;
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);
+  padding:24px 20px;
+  margin-bottom:14px;
+  position:relative;
+}
+.card h2{font-size:16.5px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.hint{font-size:12.5px;color:var(--muted)}
+
+label{display:block;font-size:13px;font-weight:600;color:#333333;margin:14px 0 5px}
+
+input{
+  width:100%;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  padding:12px 14px;
+  font-size:14.5px;
+  font-family:inherit;
+  background:#F2F2F2;
+  color:var(--ink);
+  transition:border-color .2s,box-shadow .2s;
+}
+input::placeholder{color:#AAAAAA}
+input:focus{outline:none;border-color:#555555;box-shadow:0 0 0 3px rgba(0,0,0,.06);background:#F8F8F8}
+
+.btn{display:block;width:100%;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:14px;transition:all .2s}
+.btn.primary{background:linear-gradient(135deg,#333333,#555555);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.btn.primary:hover{background:linear-gradient(135deg,#2A2A2A,#444444);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.btn:disabled{opacity:.45;cursor:wait}
+
+.err{display:none;background:var(--bad-bg);color:var(--bad-fg);border:1px solid #FECACA;border-radius:9px;padding:9px 12px;font-size:13px;margin-top:10px}
+.spinner{display:none;width:28px;height:28px;border:3px solid #E5E5E5;border-top-color:#333;border-radius:50%;margin:12px auto 0;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.msg{border-radius:10px;padding:11px 13px;font-size:13.5px;margin-top:10px;border:1px solid transparent}
+.msg.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:#BBF7D0}
+.msg.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:#FDE68A}
+
+/* ═══ بطاقة المنحة ═══ */
+.app{
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  margin-top:12px;
+  background:#F2F2F2;
+  transition:border-color .2s,box-shadow .2s;
+}
+.app:hover{border-color:#999;box-shadow:0 3px 12px rgba(0,0,0,.07)}
+.app .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.app .sch{font-weight:700;color:#2A2A2A;font-size:14.5px}
+.app .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+.pill{display:inline-block;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.badge{font-size:11.5px;background:#F4F4F4;color:#333;border-radius:8px;padding:4px 9px;font-weight:600;border:1px solid #E0E0E0}
+.badge.done{background:var(--ok-bg);color:var(--ok-fg);border-color:#BBF7D0}
+
+.tl{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.tl .t{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.03em}
+.ev{display:flex;gap:8px;font-size:12.5px;margin-bottom:6px;align-items:flex-start;color:var(--ink)}
+.ev .dot{flex-shrink:0;width:7px;height:7px;border-radius:50%;background:#555;margin-top:5px}
+.ev .when{color:var(--muted);font-size:11.5px;white-space:nowrap}
+
+footer{text-align:center;font-size:11.5px;color:var(--muted);padding:16px;border-top:1px solid var(--line);margin-top:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="org-badge">
+    <span class="dot"></span>
+    منظمة التحرير الفلسطينية — دائرة التربية والتعليم العالي
+  </div>
+  <h1>نموذج الاستعلام الموحد</h1>
+  <p>ملفك الشخصي وجميع طلباتك على المنح الدراسية</p>
+</header>
+
+<div class="wrap">
+
+  <div class="card" id="loginCard">
+    <h2>الملف الشخصي للطالب</h2>
+    <div class="hint">استعلم عن جميع طلباتك وحركاتها على المنح الدراسية</div>
+    <label>رقم الواتساب الذي قدّمت به طلباتك (بالصيغة الدولية)</label>
+    <input id="phone" type="tel" dir="ltr" style="text-align:center" placeholder="+970599123456">
+    <label>رقم الوثيقة / جواز السفر (كما سجلته في طلبك)</label>
+    <input id="doc" type="text" dir="ltr" style="text-align:center" placeholder="رقم الوثيقة">
+    <button class="btn primary" id="goBtn" onclick="openProfile()">دخول</button>
+    <div class="spinner" id="sp1"></div>
+    <div class="err" id="loginErr"></div>
+  </div>
+
+  <div id="profileCard" hidden>
+    <button class="closex" onclick="location.reload()" title="خروج">✕</button>
+    <h2 id="helloName">—</h2>
+    <div class="hint" id="helloSub">—</div>
+  </div>
+  <div class="body-card" id="profileBody" hidden>
+    <div id="appsBox"></div>
+  </div>
+
+</div>
+
+<footer>جميع البيانات تُعرض لصاحب الطلب حصراً بعد التحقق.</footer>
+
+<script>
+const CONFIG={
+  SCRIPT_URL:"https://script.google.com/macros/s/AKfycbz9xoMQKzehlhyVCgSxh61zjJ2LhkcPX4UofWYgvIr1uW6m-B7Cu_AkD7HjNgiRgUCX/exec",
+  ALGERIA_PAGE:"https://confirm-algeria-2026.netlify.app"
+};
+const STATUS_STYLE={
+  "قيد المراجعة":["#FEF9C3","#854D0E"],
+  "مستوفٍ":["#DCFCE7","#166534"],
+  "ناقص":["#FEF3C7","#B45309"],
+  "مرشح":["#F0FDF4","#166534"],
+  "احتياط":["#FEFCE8","#A16207"],
+  "مقبول":["#ECFDF5","#065F46"],
+  "التحق بالمنحة":["#DCFCE7","#14532D"],
+  "ملتحق بمنحة أخرى":["#F3F4F6","#374151"],
+  "عالق":["#FEF2F2","#991B1B"],
+  "استنكف":["#F9FAFB","#6B7280"],
+  "مرفوض":["#FEE2E2","#991B1B"]
+};
+function pill(st){
+  st=(st||"").trim();
+  const key=Object.keys(STATUS_STYLE).find(k=>st.indexOf(k)===0)||null;
+  const c=key?STATUS_STYLE[key]:["#F3F4F6","#6B7280"];
+  return `<span class="pill" style="background:${c[0]};color:${c[1]}">${st||"جديد"}</span>`;
+}
+function splitStamp(s){
+  s=(s||"").trim();
+  const m=s.match(/^(.*?)\s*—\s*(\d{4}\/\d{2}\/\d{2} \d{2}:\d{2})$/);
+  return m?{text:m[1].trim(),when:m[2]}:{text:s,when:""};
+}
+let PHONE="",DOC="",PROFILE=null,CURRENT_REF="";
+async function openProfile(){
+  const phone=document.getElementById("phone").value.trim();
+  const doc=document.getElementById("doc").value.trim();
+  const err=document.getElementById("loginErr");
+  err.style.display="none";
+  if(phone.replace(/\D/g,"").length<8){err.textContent="أدخل رقم واتساب صحيحاً بالصيغة الدولية.";err.style.display="block";return;}
+  if(doc.length<4){err.textContent="أدخل رقم الوثيقة كما سجلته في طلبك.";err.style.display="block";return;}
+  const btn=document.getElementById("goBtn");
+  btn.disabled=true;document.getElementById("sp1").style.display="block";
+  try{
+    const res=await fetch(CONFIG.SCRIPT_URL+"?action=profile&phone="+encodeURIComponent(phone)+"&doc="+encodeURIComponent(doc));
+    const data=await res.json();
+    if(!data.ok)throw new Error(data.error||"تعذر جلب البيانات");
+    PHONE=phone;DOC=doc;PROFILE=data;render(data);
+  }catch(e){err.textContent=e.message;err.style.display="block";}
+  finally{btn.disabled=false;document.getElementById("sp1").style.display="none";}
+}
+function render(data){
+  document.getElementById("loginCard").hidden=true;
+  document.getElementById("profileCard").hidden=false;
+  document.getElementById("profileBody").hidden=false;
+  document.getElementById("helloName").textContent="أهلاً "+(data.name||"بك");
+  document.getElementById("helloSub").textContent=(data.country?"بلد الإقامة: "+data.country+" — ":"")+"عدد طلباتك: "+data.apps.length;
+  document.getElementById("appsBox").innerHTML=data.apps.map(a=>{
+    const evs=[];
+    if(a.date)evs.push({when:a.date,txt:"📩 تقديم الطلب"+(a.refId?" — "+a.refId:"")});
+    if(a.decision){const d=splitStamp(a.decision);evs.push({when:d.when,txt:"🖊 "+d.text});}
+    if(a.pledge){const d=splitStamp(a.pledge);evs.push({when:d.when,txt:"📜 سند الكفالة: "+d.text+(a.place?"<br><span style='color:var(--muted)'>مكان التوقيع: "+a.place+"</span>":"")});}
+    if(a.bond)evs.push({when:"",txt:"📤 رفع صورة سند الكفالة ✓"});
+    if(a.nomFile)evs.push({when:a.nomTime||"",txt:"📁 رفع ملف الترشيح ✓"});
+    if(a.resCommit){const d=splitStamp(a.resCommit);evs.push({when:d.when,txt:"🟡 استفتاء الاحتياط: "+d.text});}
+    if(a.editStamp)evs.push({when:a.editStamp,txt:"✏ تحديث البيانات الشخصية"});
+    return `<div class="app">
+      <div class="top"><div><div class="sch">${a.sch}</div><div class="sub">${a.degree?a.degree+" · ":""}${a.major||"—"}</div></div>${pill(a.status)}</div>
+      <div class="badges">
+        ${a.deadline?`<span class="badge">⏱ مهلة الكفالة: ${a.deadline}</span>`:""}
+        <span class="badge ${a.bond?"done":""}">${a.bond?"✓ صورة السند مستلمة":"صورة السند: —"}</span>
+        <span class="badge ${a.nomFile?"done":""}">${a.nomFile?"✓ ملف الترشيح مستلم":"ملف الترشيح: —"}</span>
+      </div>
+      ${a.editable?`<button class="btn primary" style="margin-top:10px;padding:10px;font-size:13.5px" onclick="openFullEdit('${a.refId}')">✏ تعديل بيانات هذا الطلب (متاح حتى ${a.editUntil})</button>`:""}
+      <div class="tl"><div class="t">سجل الحركات</div>
+        ${evs.map(e=>`<div class="ev"><div class="dot"></div><div>${e.txt}${e.when?` <span class="when">(${e.when})</span>`:""}</div></div>`).join("")||'<div class="hint">لا حركات مسجلة بعد.</div>'}
+      </div></div>`;
+  }).join("");
+  if(data.apps.some(a=>a.sch.indexOf("الجزائر")!==-1)&&CONFIG.ALGERIA_PAGE){
+    document.getElementById("appsBox").insertAdjacentHTML("beforeend",
+      `<div class="msg warn" style="margin-top:12px">لإتمام إجراءات منحة الجزائر استخدم <a href="${CONFIG.ALGERIA_PAGE}" target="_blank" rel="noopener" style="color:#2A2A2A;font-weight:700;text-decoration:underline">صفحة استعلام منحة الجزائر</a>.</div>`);
+  }
+}
+const CORE_LABELS=["الاسم بالعربية","الاسم بالإنجليزية","تاريخ الميلاد","مكان الميلاد","بلد الإقامة","العنوان","رقم بديل","البريد الإلكتروني","نوع الوثيقة","رقم الوثيقة","تاريخ إصدار الوثيقة","تاريخ انتهاء الوثيقة","التخصص المطلوب","المدرسة","بلد المدرسة","الفرع","سنة تخرج الثانوية","معدل الثانوية"];
+async function openFullEdit(refId){
+  CURRENT_REF=refId;
+  const box=document.getElementById("appsBox");
+  box.innerHTML=`<div class="hint" style="text-align:center;margin:14px 0">جاري تحميل بيانات الطلب...</div>`;
+  try{
+    const res=await fetch(CONFIG.SCRIPT_URL+"?action=fulldata&phone="+encodeURIComponent(PHONE)+"&doc="+encodeURIComponent(DOC)+"&refId="+encodeURIComponent(refId));
+    const data=await res.json();
+    if(!data.ok)throw new Error(data.error||"تعذر جلب البيانات");
+    const fieldsHtml=data.fields.filter(f=>f.v!==""||CORE_LABELS.includes(f.label)).map(f=>`<label style="margin-top:9px">${f.label}</label><input data-h="${f.h}" value="${String(f.v||"").replace(/"/g,"&quot;")}">`).join("");
+    const docsHtml=data.docs.map((d,i)=>`<div style="display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:7px;font-size:12.5px;background:#F8F8F8"><div style="flex:1">📄 ${d.name}</div><input type="file" id="ef${i}" accept="application/pdf,image/jpeg" style="display:none" onchange="uploadEditFile(this,'${d.label.replace(/'/g,"")}')"><button class="btn primary" style="width:auto;margin:0;padding:7px 12px;font-size:12px" onclick="document.getElementById('ef${i}').click()">استبدال 📤</button></div>`).join("");
+    box.innerHTML=`<div class="msg warn" style="margin-top:4px">تعديل طلب: <b>${data.sch}</b> — متاح حتى ${data.until}<br><span style="font-size:12px">رقم الواتساب لا يُعدل من هنا.</span></div>
+      ${fieldsHtml}
+      <button class="btn primary" id="saveFullBtn" onclick="saveFullEdit('${refId}')">💾 حفظ التعديلات</button>
+      <div class="err" id="feErr"></div><div id="feDone"></div>
+      <div style="margin-top:16px;font-weight:700;font-size:13.5px;color:#111">وثائق الطلب:</div>
+      ${docsHtml||'<div class="hint" style="margin-top:6px">لا وثائق في مجلد الطلب.</div>'}
+      <div style="margin-top:12px;border-top:1px dashed var(--line);padding-top:10px">
+        <label>إضافة ملف آخر</label><input id="newDocLabel" placeholder="مثال: شهادة الميلاد">
+        <input type="file" id="newDocFile" accept="application/pdf,image/jpeg" style="display:none" onchange="uploadEditFile(this,document.getElementById('newDocLabel').value.trim())">
+        <button class="btn primary" style="background:linear-gradient(135deg,#92400E,#B45309);margin-top:8px" onclick="if(!document.getElementById('newDocLabel').value.trim()){alert('اكتب تسمية الملف أولاً');return;}document.getElementById('newDocFile').click()">📤 رفع الملف الإضافي</button>
+      </div>
+      <div class="err" id="efErr"></div><div id="efDone"></div>
+      <button class="btn" style="background:var(--surface);color:var(--ink);border:1.5px solid var(--line);margin-top:14px" onclick="render(PROFILE)">↩ رجوع للملف الشخصي</button>`;
+  }catch(e){box.innerHTML=`<div class="msg warn">${e.message}</div><button class="btn" style="background:var(--surface);color:var(--ink);margin-top:12px" onclick="render(PROFILE)">↩ رجوع</button>`;}
+}
+async function saveFullEdit(refId){
+  const err=document.getElementById("feErr"),btn=document.getElementById("saveFullBtn");
+  err.style.display="none";const fields={};
+  document.querySelectorAll("#appsBox input[data-h]").forEach(inp=>{fields[inp.getAttribute("data-h")]=inp.value.trim();});
+  btn.disabled=true;btn.textContent="جاري الحفظ...";
+  try{
+    const res=await fetch(CONFIG.SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"savefulldata",phone:PHONE,doc:DOC,refId:refId,fields:fields})});
+    const data=await res.json();
+    if(!data.ok)throw new Error(data.error||"فشل الحفظ");
+    document.getElementById("feDone").innerHTML=`<div class="msg ok" style="margin-top:8px">تم حفظ التعديلات بنجاح ✅</div>`;
+  }catch(e){err.textContent=e.message;err.style.display="block";}
+  finally{btn.disabled=false;btn.textContent="💾 حفظ التعديلات";}
+}
+async function uploadEditFile(input,label){
+  const file=input.files[0];if(!file)return;
+  const err=document.getElementById("efErr");err.style.display="none";
+  if(!label){err.textContent="تسمية الملف مطلوبة.";err.style.display="block";input.value="";return;}
+  if(file.size>5*1024*1024){err.textContent="الملف يتجاوز 5 ميغابايت.";err.style.display="block";input.value="";return;}
+  document.getElementById("efDone").innerHTML=`<div class="hint" style="margin-top:8px">جاري رفع «${label}»...</div>`;
+  try{
+    const base64=await new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(rd.result.split(",")[1]);rd.onerror=()=>rej(new Error("تعذرت قراءة الملف"));rd.readAsDataURL(file);});
+    const res=await fetch(CONFIG.SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"editfile",phone:PHONE,doc:DOC,refId:CURRENT_REF,label:label,filename:file.name,base64:base64,mime:file.type||"application/pdf"})});
+    const data=await res.json();
+    if(!data.ok)throw new Error(data.error||"فشل الرفع");
+    document.getElementById("efDone").innerHTML=`<div class="msg ok" style="margin-top:8px">تم استلام «${label}» بنجاح ✅</div>`;
+  }catch(e){err.textContent=e.message;err.style.display="block";document.getElementById("efDone").innerHTML="";}
+  input.value="";
+}
+document.getElementById("doc").addEventListener("keydown",e=>{if(e.key==="Enter")openProfile();});
+</script>
+</body>
+</html>
