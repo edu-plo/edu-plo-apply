@@ -1443,7 +1443,7 @@ function updateSchHint(allUnavailable){
     h.textContent = "التقديم على هذه المنحة غير متاح حالياً، ويفتح " + fmtDate(sel.opensAt);
     h.style.color = "var(--error)";
   } else if(sel && sel.deadline){
-    h.textContent = "آخر موعد للتقديم على هذه المنحة: " + fmtDate(sel.deadline);
+    h.textContent = "آخر موعد للتقديم على هذه المنحة: " + (sel.hungary ? (new Date(sel.deadline).toLocaleDateString("ar",{year:"numeric",month:"long",day:"numeric",timeZone:"Europe/Budapest"}) + " الساعة " + new Date(sel.deadline).toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Budapest"}) + " بتوقيت بودابست") : fmtDate(sel.deadline));
     h.style.color = "var(--primary-dark)";
   } else {
     h.textContent = "";
