@@ -313,7 +313,9 @@ async function uploadEditFile(input,label){
   const file=input.files[0];if(!file)return;
   const err=document.getElementById("efErr");err.style.display="none";
   if(!label){err.textContent="تسمية الملف مطلوبة.";err.style.display="block";input.value="";return;}
-  if(file.size>5*1024*1024){err.textContent="الملف يتجاوز 5 ميغابايت.";err.style.display="block";input.value="";return;}
+  const curApp=(PROFILE&&PROFILE.apps||[]).find(a=>a.refId===CURRENT_REF);
+  const maxMB=(curApp&&String(curApp.sch).indexOf("هنغاريا")!==-1)?7:5;
+  if(file.size>maxMB*1024*1024){err.textContent="الملف يتجاوز "+maxMB+" ميغابايت.";err.style.display="block";input.value="";return;}
   document.getElementById("efDone").innerHTML=`<div class="hint" style="margin-top:8px">جاري رفع «${label}»...</div>`;
   try{
     const base64=await new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(rd.result.split(",")[1]);rd.onerror=()=>rej(new Error("تعذرت قراءة الملف"));rd.readAsDataURL(file);});
