@@ -1364,7 +1364,7 @@ function onHunChange(){
   const needProof = bach ? v("hunLang")==="الإنجليزية" : true;
   fProof.hidden = !needProof;
   if(needProof){
-    const opts = bach ? ["TOEFL","IELTS"] : ["TOEFL","IELTS","غير ذلك"];
+    const opts = bach ? ["TOEFL","IELTS","Duolingo"] : ["TOEFL","IELTS","غير ذلك"];
     const cur = proof.value;
     proof.innerHTML = '<option value="">— اختر —</option>' + opts.map(o=>`<option value="${o}">${o}</option>`).join("");
     proof.value = opts.includes(cur) ? cur : "";
