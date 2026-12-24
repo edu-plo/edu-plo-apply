@@ -789,7 +789,7 @@ const CONFIG = {
           { id:"cv", title:"السيرة الذاتية", required:true },
           { id:"healthCert", title:"التقرير الطبي", required:true }
         ] },
-      { name:"منحة هنغاريا للبكالوريوس 2027", active:true, deadline:"2027-01-15T14:00:00+01:00", hungary:"bachelor", freeMajor:true,
+      { name:"منحة هنغاريا للبكالوريوس 2027", active:true, deadline:"2027-02-02T23:00:00+02:00", hungary:"bachelor", freeMajor:true,
         onlyDocs:[ { id:"hunApp", title:"الطلب الهنغاري", required:true, maxMB:7 } ] },
       { name:"منح بنغلادش 2027", deadline:"2026-12-19T22:00",
         majors:[
@@ -981,7 +981,7 @@ const CONFIG = {
           { id:"cv", title:"السيرة الذاتية", required:true },
           { id:"healthCert", title:"التقرير الطبي", required:true }
         ] },
-      { name:"منحة هنغاريا للماجستير 2027", active:true, deadline:"2027-01-15T14:00:00+01:00", hungary:"master", freeMajor:true,
+      { name:"منحة هنغاريا للماجستير 2027", active:true, deadline:"2027-02-02T23:00:00+02:00", hungary:"master", freeMajor:true,
         onlyDocs:[ { id:"hunApp", title:"الطلب الهنغاري", required:true, maxMB:7 } ] },
       { name:"منحة الدراسات العليا في تونس 2026 — الماجستير",
         deadline:"2026-08-12T08:00",
@@ -1049,7 +1049,7 @@ const CONFIG = {
           { id:"cv", title:"السيرة الذاتية", required:true },
           { id:"healthCert", title:"التقرير الطبي", required:true }
         ] },
-      { name:"منحة هنغاريا للدكتوراه 2027", active:true, deadline:"2027-01-15T14:00:00+01:00", hungary:"phd", freeMajor:true,
+      { name:"منحة هنغاريا للدكتوراه 2027", active:true, deadline:"2027-02-02T23:00:00+02:00", hungary:"phd", freeMajor:true,
         onlyDocs:[ { id:"hunApp", title:"الطلب الهنغاري", required:true, maxMB:7 } ] },
       { name:"منحة موريتانيا للدكتوراه 2026", deadline:"2026-09-13T23:00",
         majors:[
@@ -1443,7 +1443,7 @@ function updateSchHint(allUnavailable){
     h.textContent = "التقديم على هذه المنحة غير متاح حالياً، ويفتح " + fmtDate(sel.opensAt);
     h.style.color = "var(--error)";
   } else if(sel && sel.deadline){
-    h.textContent = "آخر موعد للتقديم على هذه المنحة: " + (sel.hungary ? (new Date(sel.deadline).toLocaleDateString("ar",{year:"numeric",month:"long",day:"numeric",timeZone:"Europe/Budapest"}) + " الساعة " + new Date(sel.deadline).toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Budapest"}) + " بتوقيت بودابست") : fmtDate(sel.deadline));
+    h.textContent = "آخر موعد للتقديم على هذه المنحة: " + (sel.hungary ? (new Date(sel.deadline).toLocaleDateString("ar",{year:"numeric",month:"long",day:"numeric",timeZone:"Asia/Gaza"}) + " الساعة " + new Date(sel.deadline).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Gaza"}) + " بتوقيت فلسطين") : fmtDate(sel.deadline));
     h.style.color = "var(--primary-dark)";
   } else {
     h.textContent = "";
